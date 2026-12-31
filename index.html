@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="logo-libreria-del-congreso.png" />
+  <title>Librería del Congreso | Artículos de Oficina y Escolares</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-sand: #F1ECE1;
+      --primary: #3A5A40;
+      --primary-dark: #2B4430;
+      --accent: #C86D51;
+      --accent-hover: #B35B40;
+      --text-main: #2B2D42;
+      --text-muted: #5C6070;
+      --border: #E2DBD0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .serif { font-family: 'Lora', serif; }
+    .top-bar {
+      background-color: var(--primary);
+      color: #FAF7F2;
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 0.65rem 1rem;
+      line-height: 1.4;
+    }
+    header {
+      background-color: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand { display: flex; flex-direction: row; align-items: center; gap: 0.75rem; }
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title {
+      font-family: 'Lora', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-link:hover { color: var(--primary); }
+    .btn-cart {
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s;
+    }
+    .btn-cart:hover { background-color: var(--accent-hover); }
+    .badge {
+      background: white;
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 2rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background-color: var(--bg-sand);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.18;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+      max-width: 560px;
+    }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .btn-primary:hover { background-color: var(--primary-dark); }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      text-decoration: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .btn-secondary:hover { background-color: var(--primary); color: white; }
+    .hero-card {
+      background-color: var(--bg-sand);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem;
+    }
+    .hero-card h3 { color: var(--primary-dark); margin-bottom: 0.75rem; font-size: 1.2rem; }
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.93rem; }
+
+    /* Aviso de stock y pedidos */
+    .stock-notice {
+      max-width: 1200px;
+      margin: 0 auto 1.5rem;
+      padding: 0 1.5rem;
+    }
+    .stock-notice-box {
+      background-color: #FFFBF4;
+      border: 1px solid #E5D4B7;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    /* Sección de Información Comercial */
+    .business-info-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 2.5rem;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+    .info-box h3 {
+      color: var(--primary-dark);
+      font-size: 1.08rem;
+      margin-bottom: 0.5rem;
+    }
+    .info-box p, .info-box a {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .info-box a:hover { color: var(--primary); text-decoration: underline; }
+
+    .catalog-section { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1.5rem 5rem; }
+    .catalog-header { margin-bottom: 1.25rem; }
+    .catalog-header h2 { font-size: 1.85rem; color: var(--primary-dark); }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; width: 100%; margin-bottom: 1.25rem; }
+    .search-input, .rubro-select {
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+    .search-input { flex: 1; min-width: 240px; }
+    .rubro-select { min-width: 240px; }
+    .results-info { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.15rem;
+    }
+    .product-img-wrap {
+      width: 100%;
+      height: 170px;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+      position: relative;
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 0.5rem;
+      background-color: #FFFFFF;
+      transition: transform 0.2s ease;
+    }
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.04);
+    }
+    .product-img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 0.75rem;
+      opacity: 0.75;
+    }
+    .product-img-placeholder svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--primary);
+      opacity: 0.6;
+    }
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .product-rubro {
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .product-name { font-weight: 600; font-size: 0.98rem; color: var(--text-main); }
+    .product-note {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--bg-sand);
+      color: var(--primary-dark);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+    .product-actions { display: flex; align-items: center; gap: 0.5rem; margin-top: auto; }
+    .qty-input {
+      width: 62px;
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    .btn-add {
+      flex: 1;
+      background-color: var(--bg-sand);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-add:hover { background-color: var(--primary); color: white; border-color: var(--primary); }
+    .load-more-wrap { text-align: center; margin-top: 2rem; }
+    .btn-load-more {
+      background-color: white;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      padding: 0.75rem 1.75rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-load-more:hover { background-color: var(--primary); color: white; }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 45, 66, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 200;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      background: var(--bg-paper);
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+    .cart-items {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      overflow-y: auto;
+      margin-bottom: 1.25rem;
+    }
+    .cart-item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .cart-item-info { font-size: 0.9rem; }
+    .cart-item-qty { font-weight: 700; color: var(--primary); }
+    .remove-item { background: none; border: none; color: var(--accent); font-size: 0.82rem; cursor: pointer; text-decoration: underline; }
+    .client-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+    .client-form input, .client-form select {
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-whatsapp {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.95rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+    .btn-whatsapp:hover { background-color: var(--primary-dark); }
+    footer {
+      background-color: var(--bg-sand);
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      text-align: left;
+    }
+    .footer-grid h4 {
+      font-family: 'Lora', serif;
+      color: var(--primary-dark);
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+    }
+    .footer-grid p, .footer-grid a {
+      color: var(--text-muted);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .footer-grid a:hover { color: var(--primary); text-decoration: underline; }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 2rem auto 0;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 2rem; }
+      .nav-links { display: none; }
+    }
+
+    /* Estilos para el selector desplegable múltiple de modelos/colores */
+    .variant-dropdown {
+      position: relative;
+      margin-top: 0.6rem;
+    }
+    .variant-btn {
+      width: 100%;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-paper);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .variant-btn:hover {
+      border-color: var(--primary);
+    }
+    .variant-btn span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .variant-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 6px 16px rgba(43, 45, 66, 0.12);
+      padding: 0.4rem;
+      z-index: 50;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+    .variant-menu.open {
+      display: block;
+    }
+    .variant-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.5rem;
+      font-size: 0.83rem;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .variant-option:hover {
+      background-color: var(--bg-sand);
+    }
+    .variant-option input[type="checkbox"] {
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <strong>San José 270</strong> &nbsp;|&nbsp; Lunes a Viernes de 9 a 18 hs &nbsp;|&nbsp; Retiro en Tienda o Envío en la zona (Mínimo $10.000)
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <img src="logo-libreria-del-congreso.png" alt="Logo Librería del Congreso" class="brand-logo" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <a href="#" class="brand-title">Librería del Congreso</a>
+          <span class="brand-sub">Artículos de oficina, papelería y útiles escolares</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#catalogo" class="nav-link">Catálogo</a>
+        <a href="#informacion" class="nav-link">Horarios y Pagos</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </div>
+      <button class="btn-cart" onclick="toggleDrawer()">
+        Mi Presupuesto <span class="badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="hero-tag">San José 270 &bull; Lunes a Viernes de 9 a 18 hs</span>
+      <h1>La librería de siempre en San José 270, con pedidos ágiles por WhatsApp.</h1>
+      <p>Explorá nuestro catálogo completo de artículos escolares, comerciales y de papelería. Armá tu lista y pedí tu presupuesto directo por WhatsApp.</p>
+      <div class="hero-buttons">
+        <a href="#catalogo" class="btn-primary">Ver catálogo de productos</a>
+        <a href="#" onclick="enviarConsultaGeneral(event)" class="btn-secondary">WhatsApp: 11 5993-7044</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>¿Cómo pedir tu presupuesto?</h3>
+      <ul class="info-list">
+        <li><strong>1. Elegí tus artículos:</strong> Buscá por nombre o filtrá por rubro y sumá las cantidades que necesitás.</li>
+        <li><strong>2. Indicá la entrega:</strong> Retiro en <strong>San José 270</strong> o envío en la zona (compra mínima $10.000).</li>
+        <li><strong>3. Envialo por WhatsApp:</strong> Se genera automáticamente el detalle de tu pedido al <strong>11 5993-7044</strong> para confirmar disponibilidad y cotización.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Aclaración sobre stock y productos por pedido -->
+  <div class="stock-notice">
+    <div class="stock-notice-box">
+      <div style="font-size: 1.2rem; line-height: 1.2;">&#9432;</div>
+      <div>
+        <strong>Importante sobre disponibilidad:</strong> El stock de algunos productos es limitado y hay artículos que <strong>sólo se consiguen por pedido</strong>. Al enviarnos tu lista por WhatsApp te confirmamos disponibilidad inmediata o plazo de entrega junto con el presupuesto.
+      </div>
+    </div>
+  </div>
+
+  <!-- Información comercial: Horarios, Pagos, Facturación y Contacto -->
+  <section class="business-info-section" id="informacion">
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>Ubicación y Horarios</h3>
+        <p><strong>Dirección:</strong> San José 270</p>
+        <p><strong>Horario de atención:</strong> Lunes a Viernes de 9:00 a 18:00 hs.</p>
+        <p style="margin-top:0.35rem;">Retiro en tienda o envío en la zona (mínimo $10.000).</p>
+      </div>
+      <div class="info-box">
+        <h3>Medios de Pago y Facturación</h3>
+        <p><strong>Formas de pago:</strong> Efectivo, tarjeta de débito o transferencia bancaria.</p>
+        <p style="margin-top:0.35rem;"><strong>Facturación:</strong> Emitimos Factura A y Factura B.</p>
+      </div>
+      <div class="info-box">
+        <h3>Canales de Contacto</h3>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/5491159937044" target="_blank">11 5993-7044</a></p>
+        <p><strong>Teléfono fijo:</strong> <a href="tel:01143832792">4383-2792</a></p>
+        <p><strong>Correo:</strong> <a href="mailto:silviarinaldi2001@yahoo.com">silviarinaldi2001@yahoo.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <main class="catalog-section" id="catalogo">
+    <div class="catalog-header">
+      <h2>Catálogo de Artículos</h2>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="Buscar producto (ej. Resma Autor, Abrochadora, Agenda 2027, Voligoma...)" oninput="resetAndRender()">
+      <select id="rubroFilter" class="rubro-select" onchange="resetAndRender()">
+        <option value="TODOS">Todos los rubros</option>
+      </select>
+    </div>
+
+    <div class="results-info" id="resultsInfo"></div>
+    <div class="products-grid" id="productsGrid"></div>
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+      <button class="btn-load-more" onclick="loadMore()">Mostrar más artículos</button>
+    </div>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="if(event.target === this) toggleDrawer()">
+    <div class="drawer">
+      <div>
+        <div class="drawer-header">
+          <h3 class="serif">Tu Lista de Presupuesto</h3>
+          <button class="close-btn" onclick="toggleDrawer()">&times;</button>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+          Recordá que el stock de algunos productos es limitado y otros se traen únicamente por pedido.
+        </p>
+        <div class="cart-items" id="cartItems">
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Todavía no agregaste productos a tu lista.</p>
+        </div>
+      </div>
+
+      <div class="client-form">
+        <input type="text" id="clientName" placeholder="Tu nombre o empresa" />
+        <input type="text" id="clientContact" placeholder="Teléfono o email de contacto" />
+        <select id="deliveryMode">
+          <option value="Retiro en Tienda (San José 270)">Retiro en Tienda (San José 270)</option>
+          <option value="Envío en la zona (Mínimo $10.000)">Envío en la zona (Mínimo $10.000)</option>
+        </select>
+        <select id="invoiceType">
+          <option value="Factura B (Consumidor Final)">Factura B (Consumidor Final)</option>
+          <option value="Factura A">Factura A</option>
+        </select>
+        <button class="btn-whatsapp" onclick="sendWhatsApp()">Solicitar Presupuesto por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="contacto">
+    <div class="footer-grid">
+      <div>
+        <h4>Librería del Congreso</h4>
+        <p>San José 270</p>
+        <p>Lunes a Viernes de 9:00 a 18:00 hs</p>
+        <p>Retiro en tienda o envío en la zona (mínimo $10.000).</p>
+      </div>
+      <div>
+        <h4>Contacto Directo</h4>
+        <a href="https://wa.me/5491159937044" target="_blank">WhatsApp: 11 5993-7044</a>
+        <a href="tel:01143832792">Teléfono fijo: 4383-2792</a>
+        <a href="mailto:silviarinaldi2001@yahoo.com">silviarinaldi2001@yahoo.com</a>
+      </div>
+      <div>
+        <h4>Pagos y Facturación</h4>
+        <p>Efectivo, tarjeta de débito o transferencia.</p>
+        <p>Emitimos Factura A y B.</p>
+        <p style="font-size: 0.82rem; margin-top: 0.4rem;">Stock limitado en ciertos artículos; algunos productos se consiguen sólo por pedido.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      Librería del Congreso &mdash; San José 270
+    </div>
+  </footer>
+
+  <script>
+    const NUMERO_WHATSAPP = "5491159937044";
+
+    // Listado completo exacto extraído de tu Excel: [Nombre del producto, Rubro, Nota original]
+    const rawProductos = [["ABROCHADORA MAPED VIVO 10", "Abrochadoras", ""], ["ACETATO 50X70 TRANSP", "General", ""], ["ACRILICO ETERNA CREATIVA 50 CC", "Pinturería", ""], ["ACUAREL 1 KG", "Pegamentos", ""], ["ACUAREL 100 GS", "Pegamentos", ""], ["ACUAREL 250 GS", "Pegamentos", ""], ["ACUAREL 30 GS", "Pegamentos", ""], ["ACUAREL 500 GS", "Pegamentos", ""], ["ACUARELA FILGO X 12", "Pinturería", ""], ["ACUARELAS EZCO CON TAPA", "Pinturería", ""], ["ADHESIVO GLITTER EZCO X 1", "Pegamentos", ""], ["ADHESIVO STA FLUO X1", "Pegamentos", ""], ["AFICHE BLANCO", "Papeles", ""], ["AFICHE COLOR", "Papeles", ""], ["AFICHE FANTASIA", "Papeles", ""], ["AGENDA ESCRITORIO 2027", "Agendas y Calendarios", ""], ["AGENDA RIDEO 7 SEMANAL 2027", "Agendas y Calendarios", ""], ["AGENDA RIDEO 8 SEMANAL 2027", "Agendas y Calendarios", ""], ["AGENDA POCKET C/ESPIRAL MOOD 2027", "Agendas y Calendarios", ""], ["AGENDA POCKET COLERE 2027", "Agendas y Calendarios", ""], ["AGENDA POCKET COLOR 2027", "Agendas y Calendarios", ""], ["AGENDA POCKET ENCUADERNADA MOOD 2027", "Agendas y Calendarios", ""], ["AGENDA POCKET NEGRA 2027", "Agendas y Calendarios", ""], ["AGENDA RY 12X17 2 DIAS 2027", "Agendas y Calendarios", ""], ["AGENDA RY 15X21 SEMANAL 2027", "Agendas y Calendarios", ""], ["ALFILERES PORTAPRECIOS", "General", ""], ["ALFILERES SIFAP 50 GS", "General", ""], ["ALMOHADILLA PAGODA 1 55X100", "Almohadillas para sellos", ""], ["ALMOHADILLA PAGODA 2 70X110", "Almohadillas para sellos", ""], ["ALMOHADILLA PAGODA 3 80X150", "Almohadillas para sellos", ""], ["ALMOHADILLA PROF 2001", "Almohadillas para sellos", ""], ["ALMOHADILLA PROF 2002", "Almohadillas para sellos", ""], ["ALMOHADILLA PROF 2003", "Almohadillas para sellos", ""], ["ALMOHADILLA TRODAT 4911", "Almohadillas para sellos", ""], ["ALMOHADILLA TRODAT 4912", "Almohadillas para sellos", ""], ["ALMOHADILLA TRODAT 4913", "Almohadillas para sellos", ""], ["AMPLIACION REDUCCION", "Fotocopias", ""], ["ANILLADO", "General", ""], ["ANOTADOR CONGRESO", "Blocks y Cuadernos", ""], ["APRIETAPAPEL  SIFAP METAL 120 MM", "General", ""], ["APRIETAPAPEL SIFAP METAL 145 MM", "General", ""], ["APRIETAPAPEL SIFAP METAL 75 MM", "General", ""], ["ARANDELAS CARTON X 100", "General", ""], ["ARANDELAS CARTON X 500", "General", ""], ["ARCILLA SIFAP 300 GS", "General", ""], ["AROS 35MM", "General", ""], ["AROS 40MM", "General", ""], ["AROS 50MM", "General", ""], ["AROS 60 MM", "General", ""], ["AROS 70 MM", "General", ""], ["AURICULAR SAMSUNG COMÚN", "Electrónica", ""], ["AUTOR A3 DOBLE IRAM 80 GS", "Resmas", ""], ["AUTOR A4 80 GS", "Resmas", ""], ["AUTOR A4 90 GS", "Resmas", ""], ["BANDAS 100 GRS", "Bandas elásticas", ""], ["BANDAS 250 GRS", "Bandas elásticas", ""], ["BANDAS 50 GRS", "Bandas elásticas", ""], ["BANDAS 500 GRS FLEXIBAND", "Bandas elásticas", ""], ["BANDAS ANCHAS LARGA CAJA 500G", "Bandas elásticas", ""], ["BANDAS ANCHAS X 1", "Bandas elásticas", ""], ["BANDAS SOBRE 10 GS", "Bandas elásticas", ""], ["BANDEJA 2 PISOS APIL", "Bandejas", ""], ["BANDEJA 3 PISOS APIL", "Bandejas", ""], ["BANDEJA 4 PISOS BISAGRA", "Bandejas", ""], ["BANDEJA PLASTICA A4 APIL PIZZINI 801", "Bandejas", ""], ["BANDEJA VALUES METAL 3 PISOS A4", "Bandejas", ""], ["BANDERITAS PLAST 5 COL 125 HS", "Notas Adhesivas", ""], ["BARNIZ  ACRIL BILLANTE 125ML", "Pinturería", ""], ["BASE CALENDARIO FINANCIERO 2027", "Agendas y Calendarios", ""], ["BASE CALENDARIO PLASTICO 2027", "Agendas y Calendarios", ""], ["BATERIA 9 V", "Pilas", ""], ["BIBLIORATO LOMO PAPEL", "Biblioratos", ""], ["BIBLIORATO LOMO TELA", "Biblioratos", ""], ["BIBLIORATO PLAST COLOR", "Biblioratos", ""], ["BIC 1 MM  X 1", "Lapiceras", ""], ["BIC 1MM CAJA X 50", "Lapiceras", ""], ["BIC FINE CAJA X 50", "Lapiceras", ""], ["BIC FINE X 1", "Lapiceras", ""], ["BIC INTENSO 1 6 CAJA X 25", "Lapiceras", ""], ["BIC INTENSO 16 X 1", "Lapiceras", ""], ["BIC LASER X 1", "Lapiceras", ""], ["BIC RONDO X 1", "Lapiceras", ""], ["BIC RONDO X 12", "Lapiceras", ""], ["BILLETES", "General", ""], ["BLOCK 5 BLANCO EXITO", "Blocks y repuestos de dibujo", ""], ["BLOCK 5 BLANCO LUMA", "Blocks y repuestos de dibujo", ""], ["BLOCK 5 COLOR EXITO", "Blocks y repuestos de dibujo", ""], ["BLOCK 5 COLOR LUMA", "Blocks y repuestos de dibujo", ""], ["BLOCK 5 NEGRO", "Blocks y repuestos de dibujo", ""], ["BLOCK 6 BLANCO", "Blocks y repuestos de dibujo", ""], ["BLOCK 6 COLOR LUMA", "Blocks y repuestos de dibujo", ""], ["BLOCK A4 EMBLOCADO COLOR 100 HS", "Blocks y repuestos de dibujo", ""], ["BLOCK ADHESIVO POST IT 38X51X1 653", "Notas Adhesivas", ""], ["BLOCK ADHESIVO POST IT 38X51X4 FLUO", "Notas Adhesivas", ""], ["BLOCK ADHESIVO POST IT 51X76 656", "Notas Adhesivas", ""], ["BLOCK ADHESIVO POST IT 75X100 657", "Notas Adhesivas", ""], ["BLOCK ADHESIVO POST IT 76X76 654", "Notas Adhesivas", ""], ["BLOCK ADHESIVO POST IT 76X76 FLUO 300 HS EZCO 725", "Notas Adhesivas", ""], ["BLOCK EMBLOCADO A4", "Blocks y Cuadernos", ""], ["BLOCK EMBLOCADO ESQUELA", "Blocks y Cuadernos", ""], ["BLOCK EMBLOCADO ESQUELITA", "Blocks y Cuadernos", ""], ["BLOCK EMBLOCADO OFICIO", "Blocks y Cuadernos", ""], ["BLOCK ESPIRALADO A5", "Blocks y Cuadernos", ""], ["BLOCK ESPIRALADO ALFA A6", "Blocks y Cuadernos", ""], ["BLOCK HUSARES A4 RAYADO", "Blocks y Cuadernos", ""], ["BOL FABER TRILUX X 50", "Lapiceras", ""], ["BOL FABER X 1", "Lapiceras", ""], ["BOL FILGO FASTGRIP", "Lapiceras", ""], ["BOL FILGO GINZA", "Lapiceras", ""], ["BOL FILGO JASPER", "Lapiceras", ""], ["BOL FILGO X 50", "Lapiceras", ""], ["BOL FILGO X1", "Lapiceras", ""], ["BOL PARKER JOTTER SS GT", "Lapiceras", ""], ["BOREAL A4 75 GS", "Resmas", ""], ["BOREAL OF 75 GS", "Resmas", ""], ["BORRADOR PIZARRA MARCTIZ CON REP", "Borradores", ""], ["BORRADOR PIZARRA REP X 10 HOJAS", "Borradores", ""], ["BORRADOR PIZARRON GRANDE", "Borradores", ""], ["BORRAMATE", "Lapiceras", ""], ["BROCHES DORADOS NRO 10 X100", "Broches dorados", ""], ["BROCHES DORADOS NRO 12 X100", "Broches dorados", ""], ["BROCHES DORADOS NRO 14 X100", "Broches dorados", ""], ["BROCHES DORADOS NRO 4 X100", "Broches dorados", ""], ["BROCHES DORADOS NRO 6 X100", "Broches dorados", ""], ["BROCHES DORADOS NRO 8 X100", "Broches dorados", ""], ["BROCHES GRAP 10 50 X 1000", "Broches para abrochadora", ""], ["BROCHES GRAP 10 50 X5000", "Broches para abrochadora", ""], ["BROCHES GRAP 65 X1000", "Broches para abrochadora", ""], ["BROCHES MAPED 26 6 X 1000", "Broches para abrochadora", ""], ["BROCHES MIT 10 X 1000", "Broches para abrochadora", ""], ["BROCHES MIT 21 6 X1000", "Broches para abrochadora", ""], ["BROCHES MIT 21 6 X5000", "Broches para abrochadora", ""], ["BROCHES MIT 23 10 X1000 40 A 70 HS", "Broches para abrochadora", ""], ["BROCHES MIT 23 13 X 1000", "Broches para abrochadora", ""], ["BROCHES MIT 23 17 X 1000", "Broches para abrochadora", ""], ["BROCHES MIT 23 8 10 A 50 HS", "Broches para abrochadora", ""], ["BROCHES MIT 24 6 X1000", "Broches para abrochadora", ""], ["BROCHES MIT 24 6 X5000", "Broches para abrochadora", ""], ["BROCHES MIT 24 8 X1000 EXTRACHATOS", "Broches para abrochadora", ""], ["BROCHES MIT 50 X1000", "Broches para abrochadora", ""], ["BROCHES MIT 50 X5000", "Broches para abrochadora", ""], ["BROCHES MIT 64 X1000", "Broches para abrochadora", ""], ["BROCHES MIT 64 X5000", "Broches para abrochadora", ""], ["BROCHES NEPACO 2 CAJA", "General", ""], ["BROCHES NEPACO 2L CAJA", "General", ""], ["BROCHES NEPACO PLAST CAJA", "General", ""], ["BROCHES NEPACO PLAST X1", "General", ""], ["BRILLANTINA SOBRES COMUN O FLUO", "General", ""], ["CAJA CARTON BANK 42X33X25", "Cajas de Archivo", ""], ["CAJA CARTON ELAST 2 5 CM", "Cajas de Archivo", ""], ["CAJA CARTON ELAST 7 5 CM", "Cajas de Archivo", ""], ["CAJA CARTON LEGAJO 12 X 1", "Cajas de Archivo", ""], ["CAJA FIBRA ELAST 3 CM", "Cajas de Archivo", ""], ["CAJA FIBRA ELAST 8 CM", "Cajas de Archivo", ""], ["CAJA PLAST A4 2 CM ELAST", "Cajas de Archivo", ""], ["CAJA PLAST A4 4 CM C ELAST", "Cajas de Archivo", ""], ["CAJA PLAST LEG 12 CELESTE", "Cajas de Archivo", ""], ["CAJA PLAST OF 2 CM ELAST", "Cajas de Archivo", ""], ["CAJA PLAST OF 4 CM ELAST", "Cajas de Archivo", ""], ["CALCULADORA ECAL T34", "Calculadoras", ""], ["CALCULADORA ASB 820 CON TAPA", "Calculadoras", ""], ["CALCULADORA ASB GRANDE 120 C", "Calculadoras", ""], ["CALCULADORA CIENTIFICA", "Calculadoras", ""], ["CALCULADORA ECAL 36", "Calculadoras", ""], ["CALCULADORA ECAL TC 32 TC 22", "Calculadoras", ""], ["CALCULADORA JUSTOP 380 ECAL 31", "Calculadoras", ""], ["CALENDARIO 11 21X12 2027", "Agendas y Calendarios", ""], ["CALENDARIO 12 10X16 2027", "Agendas y Calendarios", ""], ["CALENDARIO 14 8X10 2027", "Agendas y Calendarios", ""], ["CALENDARIO 830 21X30 2026", "Agendas y Calendarios", ""], ["CALENDARIO 835 23X32", "Agendas y Calendarios", ""], ["CALENDARIO MIGNON X1", "Agendas y Calendarios", ""], ["CALENDARIO MIGNON X10 CADA UNO", "Agendas y Calendarios", ""], ["CALENDARIO MIÑON X 50", "Agendas y Calendarios", ""], ["CAMISETA 20X30 X 1", "Bolsas", ""], ["CAMISETA 20X30 X 10", "Bolsas", ""], ["CAMISETA 20X30 X 100", "Bolsas", ""], ["CAMISETA 30X40 X 1", "Bolsas", ""], ["CAMISETA 30X40 X 10", "Bolsas", ""], ["CAMISETA 30X40 X 100", "Bolsas", ""], ["CAMISETA 40X50 X 1", "Bolsas", ""], ["CAMISETA 40X50 X 10", "Bolsas", ""], ["CAMISETA 40X50 X 100", "Bolsas", ""], ["CAMISETA 45X60 X 1", "Bolsas", ""], ["CAMISETA 45X60 X 10", "Bolsas", ""], ["CAMISETA 45X60 X 100", "Bolsas", ""], ["CAMISETA 50X70 X 1", "Bolsas", ""], ["CAMISETA 50X70 X 10", "Bolsas", ""], ["CAMISETA 50X70 X 100", "Bolsas", ""], ["CAMISETA 60X80 CADA UNA", "Bolsas", ""], ["CAMISETA 60X80 X 10", "Bolsas", ""], ["CAMISETA 60X80 X 100", "Bolsas", ""], ["CARBONICO COMUN X 1", "Carbonicos", ""], ["CARBONICO HANDIFILM X 1", "Carbonicos", ""], ["CARBONICO ULTRAFILM X 1", "Carbonicos", ""], ["CARBONICO BORDADOS", "Carbonicos", ""], ["CARBONILLA 2 CROQUIS", "General", ""], ["CARBONILLA 3", "General", ""], ["CARBOTYPE AZUL X 1", "Carbonicos", ""], ["CARBOTYPE NEGRO X1", "Carbonicos", ""], ["CARGADOR 3 1 IBEK", "Electrónica", ""], ["CARGADOR IMEGA TC 2.4", "Electrónica", ""], ["CARP 3 CORDON DIBUJOS", "Carpetas", ""], ["CARP 3 CORDON FIBRA NEGRA", "Carpetas", ""], ["CARP 3 CORDON PLAST LISA", "Carpetas", ""], ["CARP 3 SOL ELAST COLOR", "Carpetas", ""], ["CARP 3 SOL ELAST DIBUJOS", "Carpetas", ""], ["CARP 3 SOL ELAST MARRON", "Carpetas", ""], ["CARP 3 SOL ELAST PLASTIF 6", "Carpetas", ""], ["CARP 3 SOL PLAST ELAST A4", "Carpetas", ""], ["CARP 3 SOL PLAST ELAST DOBLE OF", "Carpetas", ""], ["CARP 3 SOL PLAST ELAST OFICIO", "Carpetas", ""], ["CARP 5 DIBUJOS", "Carpetas", ""], ["CARP 5 FIBRA NEGRA", "Carpetas", ""], ["CARP 5 LISA", "Carpetas", ""], ["CARP 5 POLIPR", "Carpetas", ""], ["CARP 6 LISA", "Carpetas", ""], ["CARP 6 POLIPROP LISA", "Carpetas", ""], ["CARP BASE COLOR A4 X 1", "Carpetas", ""], ["CARP BASE COLOR OF X 1", "Carpetas", ""], ["CARP CART 3 SOL X 1", "Carpetas", ""], ["CARP CART 3 SOL X 25", "Carpetas", ""], ["CARP CART CARATULA X 1", "Carpetas", ""], ["CARP CART CARATULA X 50", "Carpetas", ""], ["CARP CART VELOX X 1", "Carpetas", ""], ["CARP CART VELOX X 25", "Carpetas", ""], ["CARP CIERRE Y ARO A4 TELA", "Carpetas", ""], ["CARP COLG DELTA X 1 CADA UNA", "Carpetas", ""], ["CARP COLG NEPACO CAJA X 25", "Carpetas", ""], ["CARP COLG NEPACO VISOR X 1", "Carpetas", ""], ["CARP COLG VENTANA X 1", "Carpetas", ""], ["CARP DESLIZ A4 X 1", "Carpetas", ""], ["CARP EN L A4 X 1", "Carpetas", ""], ["CARP EN L A4 X 12", "Carpetas", ""], ["CARP EN L OFICIO X 1", "Carpetas", ""], ["CARP EN L OFICIO X 12", "Carpetas", ""], ["CARP FIBRA 35X50 ELAST", "Carpetas", ""], ["CARP FIBRA 50X70  ELAST", "Carpetas", ""], ["CARP FIBRA A4 2X40", "Carpetas", ""], ["CARP FIBRA ESQ 2X30", "Carpetas", ""], ["CARP FIBRA OF 2X40", "Carpetas", ""], ["CARP INTERIOR X 1", "Carpetas", ""], ["CARP INTERIOR X 50", "Carpetas", ""], ["CARP KISMET A4 IMP OPACA", "Carpetas", ""], ["CARP KISMET OF IMP", "Carpetas", ""], ["CARP LAMINA A4 2X20", "Carpetas", ""], ["CARP LAMINA A4 2X30", "Carpetas", ""], ["CARP LAMINA A4 2X40", "Carpetas", ""], ["CARP LAMINA A4 2X60", "Carpetas", ""], ["CARP N3 3X40 DIBUJO", "Carpetas", ""], ["CARP N3 3X40 FIBRA", "Carpetas", ""], ["CARP N3 3X40 PLAST LISO", "Carpetas", ""], ["CARP N3 3X40 POLIPR C CIERRE", "Carpetas", ""], ["CARP N3 3X40 POLIPROP", "Carpetas", ""], ["CARP NEPACO PL A4", "Carpetas", ""], ["CARP NEPACO PLAST OF", "Carpetas", ""], ["CARP PLAST 10 FOLIOS A4", "Carpetas", ""], ["CARP PLAST 10 FOLIOS OF", "Carpetas", ""], ["CARP PLAST 100 FOLIOS A4", "Carpetas", ""], ["CARP PLAST 20 FOLIOS A4", "Carpetas", ""], ["CARP PLAST 20 FOLIOS OF", "Carpetas", ""], ["CARP PLAST 40 FOLIOS A4", "Carpetas", ""], ["CARP PLAST 40 FOLIOS OF", "Carpetas", ""], ["CARP PLAST 80 FOLIOS A4", "Carpetas", ""], ["CARP PLAST A4 2X20", "Carpetas", ""], ["CARP PLAST A4 2X40", "Carpetas", ""], ["CARP PLAST A4 2X60", "Carpetas", ""], ["CARP PLAST A4 POL 2 AN 40", "Carpetas", ""], ["CARP PLAST A4 TAPAS", "Carpetas", ""], ["CARP PLAST CON PASADOR ESQUELA  OFERTA", "Carpetas", ""], ["CARP PLAST CON PASADOR OFICIO", "Carpetas", ""], ["CARP PLAST ESQUELA 2X30", "Carpetas", ""], ["CARP PLAST FICHAS N3", "Carpetas", ""], ["CARP PLAST KISMET LAT A4", "Carpetas", ""], ["CARP PLAST KISMET LAT OF", "Carpetas", ""], ["CARP PLAST KISMET SUP A4", "Carpetas", ""], ["CARP PLAST KISMET SUP OF", "Carpetas", ""], ["CARP PLAST OFICIO 2X20", "Carpetas", ""], ["CARP PLAST OFICIO 2X30", "Carpetas", ""], ["CARP PLAST OFICIO 2X40", "Carpetas", ""], ["CARP PLAST OFICIO 2X60", "Carpetas", ""], ["CARP PRESPIRALADOAN VELOX", "Carpetas", ""], ["CARP SOL INT A4 COLOR", "Carpetas", ""], ["CARP SOL INT KRAFT", "Carpetas", ""], ["CARP VAINA A4 X 1", "Carpetas", ""], ["CARP VAINA OF X 1", "Carpetas", ""], ["CARPITA 15X19  CAL 10 2027", "Agendas y Calendarios", ""], ["CARPITA ROME 17,5 X 21,5 4960/1 2027", "Agendas y Calendarios", ""], ["CARTUCHERA CILINDRO CHICO", "Cartucheras", ""], ["CARTUCHERA CILINDRO GRANDE", "Cartucheras", ""], ["CARTUCHERA CILINDRO MED", "Cartucheras", ""], ["CARTON 1 MM 70X100", "Cartones", ""], ["CARTON 2MM 70X100", "Cartones", ""], ["CARTON OFICIO X 1", "Cartones", ""], ["CARTUCHERA CIERRE ZIPLOC", "Sobres plásticos", ""], ["CARTUCHERA CON CIERRE", "Cartucheras", ""], ["CARTUCHO TRABI FILGO AZUL X 1", "Cartuchos para lapiceras", ""], ["CARTUCHO TRABI FILGO AZUL X 6", "Cartuchos para lapiceras", ""], ["CARTUCHOS PARKER X 1 AZUL", "Cartuchos para lapiceras", ""], ["CARTUCHOS PARKER X 1 NEGRO", "Cartuchos para lapiceras", ""], ["CARTUCHOS PARKER X 5 AZUL", "Cartuchos para lapiceras", ""], ["CARTUCHOS PARKER X 5 NEGRO", "Cartuchos para lapiceras", ""], ["CARTUCHOS PELIKAN X 1", "Cartuchos para lapiceras", ""], ["CARTUCHOS PELIKAN X 6", "Cartuchos para lapiceras", ""], ["CARTULINA A4 150 GS PAQ X100", "Resmas", ""], ["CARTULINA A4 150 GS X 1", "Resmas", ""], ["CARTULINA A4 150 GS X 10 CADA UNA", "Resmas", ""], ["CARTULINA BLANCA X 1 47X63CM", "Papeles", ""], ["CARTULINA COLOR X 1 47X63", "Papeles", ""], ["CARTULINA FANTASIA", "Papeles", ""], ["CARTULINA OF 150 GS X 1", "Resmas", ""], ["CARTULINA OF 150 GS X 10 CADA UNA", "Resmas", ""], ["CARTULINA OF 150 GS X 50", "Resmas", ""], ["CD EN SOBRE", "General", ""], ["CERA CORTOS X12", "Crayones", ""], ["CERA DACTILAR", "General", ""], ["CERA FABER GRUESOS  X 12", "Crayones", ""], ["CESTO PLASTICO LIGGO", "General", ""], ["CHAMEX A4 75GS", "Resmas", ""], ["CHINCHES COLOR X 80", "General", ""], ["CHINCHES X100 SIFAP", "General", ""], ["CINTA ARGENTINA 1 ROLLO 6MM", "General", ""], ["CINTA ARGENTINA 1 X1 METRO", "General", ""], ["CINTA ARGENTINA 2 EL M", "General", ""], ["CINTA ARGENTINA 2 ROLLO 10 M", "General", ""], ["CINTA ARGENTINA 3 15 MM ROLLO", "General", ""], ["CINTA ARGENTINA 3 X 1M", "General", ""], ["CINTA BIFAZ 12 X 10", "Cintas adhesivas", ""], ["CINTA BIFAZ 12 X 30", "Cintas adhesivas", ""], ["CINTA BIFAZ 18 X 30", "Cintas adhesivas", ""], ["CINTA BIFAZ 24 X 30", "Cintas adhesivas", ""], ["CINTA CIFRA PELIKAN", "General", ""], ["CINTA CORRECTORA MAQUINA ESCRIBIR", "General", ""], ["CINTA EMBALAR 24X40 COMUN", "Cintas adhesivas", ""], ["CINTA EMBALAR 48X40 COMUN", "Cintas adhesivas", ""], ["CINTA EMBALAR 48X40 X 1 SCOTCH", "Cintas adhesivas", ""], ["CINTA EMBALAR 48X40 X6 OFERTA", "Cintas adhesivas", ""], ["CINTA EMBALAR COMUN 48X90", "Cintas adhesivas", ""], ["CINTA EMBALAR FRAGIL", "Cintas adhesivas", ""], ["CINTA EMBALAR STIKO MARRON", "Cintas adhesivas", ""], ["CINTA MONTAJE 18X5 K Y K", "Cintas adhesivas", ""], ["CINTA MONTAJE 3M", "Cintas adhesivas", ""], ["CINTA PAPEL 12 X 50", "Cintas adhesivas", ""], ["CINTA PAPEL 18 X 50", "Cintas adhesivas", ""], ["CINTA PAPEL 24 X 50", "Cintas adhesivas", ""], ["CINTA PAPEL 36 X 50", "Cintas adhesivas", ""], ["CINTA PAPEL 48 X 50", "Cintas adhesivas", ""], ["CINTA RAPIFIX 12X33", "Cintas adhesivas", ""], ["CINTA RAPIFIX 12X60", "Cintas adhesivas", ""], ["CINTA RAPIFIX 12X8", "Cintas adhesivas", ""], ["CINTA RAPIFIX 18X30", "Cintas adhesivas", ""], ["CINTA SCOTCH 18X25 500", "Cintas adhesivas", ""], ["CLASIFICADOR PLAST A4 12 DIV", "General", ""], ["CLASIFICADOR PLAST CHEQUE 12 DIV", "General", ""], ["CLASIFICADOR PLAST OF12 DIV", "General", ""], ["CLIPS 10", "Clips", ""], ["CLIPS 3 28 MM", "Clips", ""], ["CLIPS 4 33MM", "Clips", ""], ["CLIPS 4 FORRADOS", "Clips", ""], ["CLIPS 5 39 MM", "Clips", ""], ["CLIPS 6 50MM", "Clips", ""], ["CLIPS 6 FORRADOS", "Clips", ""], ["CLIPS 8 78 MM", "Clips", ""], ["CLIPS PLAST X 100", "Clips", ""], ["COMPAS MAPED 110", "Compases", ""], ["COMPAS MAPED CAJA", "Compases", ""], ["COMPAS PIZZINI TECNICO PK 227", "Compases", ""], ["COMPAS PLASTICO", "Compases", ""], ["CONSTITUCION CDAD BSAS", "Diccionarios y Constituciones", ""], ["CONSTITUCION NACIONAL", "Diccionarios y Constituciones", ""], ["CORCHO 3MM 45X60", "General", ""], ["CORCHO 3MM 60X96", "General", ""], ["CORRECTOR CINTA FILGO 12M", "Correctores", ""], ["CORRECTOR CINTA FILGO 6 M", "Correctores", ""], ["CORRECTOR FILGO LAPIZ", "Correctores", ""], ["CORRECTOR LIQUID LAPIZ MINI", "Correctores", ""], ["CORRECTOR LP FRASCO", "Correctores", ""], ["CORRECTOR LP LAPIZ", "Correctores", ""], ["CORRUGADO COLOR 50 X 70", "Cartones", ""], ["CORRUGADO KRAFT 50 X 70", "Cartones", ""], ["CORTANTE ANCHO EN BOLSA", "Cutters/Cortantes", ""], ["CORTANTE ANCHO GUIA METAL", "Cutters/Cortantes", ""], ["CORTANTE ANCHO TODO METAL", "Cutters/Cortantes", ""], ["CORTANTE ANG EN BOLSA", "Cutters/Cortantes", ""], ["CORTANTE ANG GUIA METAL", "Cutters/Cortantes", ""], ["CORTANTE ANGOSTO TODO METAL", "Cutters/Cortantes", ""], ["CORTANTE REPUESTO ANCHO X1", "Cutters/Cortantes", ""], ["CORTANTE REPUESTO ANCHO X10", "Cutters/Cortantes", ""], ["CORTANTE REPUESTO ANG X10", "Cutters/Cortantes", ""], ["CORTANTE REPUESTO ANGOSTO X1", "Cutters/Cortantes", ""], ["CORTANTE SHINEWAY ALTO IMPACTO", "Cutters/Cortantes", ""], ["CRAYON FILGO JUMBO X 12", "Crayones", ""], ["CREALINA 300 GS", "General", ""], ["CUADERNO AMERICA UNIV 297 80 HS", "Blocks y Cuadernos", ""], ["CUADERNO CALIGRAFIA 1 PLANTEC INICIAL 9951", "General", ""], ["CUADERNO CALIGRAFIA 3 9941", "General", ""], ["CUADERNO COMUNICACIONES", "Cuadernos Escolares", ""], ["CUAD CORRESPONDENCIA 2 DUPL", "General", ""], ["CUAD CORRESPONDENCIA 2 TRIPL", "General", ""], ["CUAD CORRESPONDENCIA 3 DUPL", "General", ""], ["CUAD CORRESPONDENCIA 3 TRIPL", "General", ""], ["CUADERNO DIRECTORIO CON INDICE", "General", ""], ["CUADERNO ESPIRALADO X 80 CHICO", "Blocks y Cuadernos", ""], ["CUADERNO EXITO E3 ABC 19X24 50 HS", "Cuadernos Escolares", ""], ["CUADERNO EXITO TD 100 HSFORRADO", "Cuadernos Escolares", ""], ["CUADERNO EXITO TD 50 HS FORRADO RIVADAVIA", "Cuadernos Escolares", ""], ["CUADERNO GLORIA TD 42 HS", "Cuadernos Escolares", ""], ["CUADERNO GLORIA TD 84HS", "Cuadernos Escolares", ""], ["CUADERNO LAPRIDA TD X100 FORRADO", "Cuadernos Escolares", ""], ["CUADERNO LEDESMA CLASSIC ESS DESIGN", "Blocks y Cuadernos", ""], ["CUADERNO LEDESMA NAT", "Blocks y Cuadernos", ""], ["CUADERNO LEDESMA PLAST EXECUTIVE", "Blocks y Cuadernos", ""], ["CUADERNO MERIDIANO ELAST", "Blocks y Cuadernos", ""], ["CUADERNO MUSICA20 HS", "Cuadernos Escolares", ""], ["CUADERNO RIVADAVIA  FORRADO X194", "Cuadernos Escolares", ""], ["CUADERNO RIVADAVIA  AZUL ABC 2127 ESPIRALADO 60 HS", "Cuadernos Escolares", ""], ["CUADERNO INDICE 100 HS", "General", ""], ["CUADERNO TAPA FLEX 24HS", "Cuadernos Escolares", ""], ["CUADERNO TAPA FLEX 48HS", "Cuadernos Escolares", ""], ["CUADERNO TAPA FLEX 84HS", "Cuadernos Escolares", ""], ["CUADERNILLO OFX1", "General", ""], ["CUADERNOS MIS APUNTES X 1", "Blocks y Cuadernos", ""], ["CUADERNOS MIS APUNTES X 3 OFERTA", "Blocks y Cuadernos", ""], ["DETECTOR US LAPIZ", "General", ""], ["DIARIO INTIMO", "General", ""], ["DICCIONARIO ESCOLAR LAPRIDA", "Diccionarios y Constituciones", ""], ["DICCIONARIO RIVADAVIA ESCOLAR", "Diccionarios y Constituciones", ""], ["DICCIONARIO RIVADAVIA INGLES ESPAÑOL", "Diccionarios y Constituciones", ""], ["DVD EN SOBRE", "General", ""], ["ECCOLE 9 GS", "Pegamentos", ""], ["ESCALIMETRO PIZZINI 30 CM", "Reglas", ""], ["ESCALIMETRO PLANTEC MINI 4510", "Reglas", ""], ["ESCANEOS", "Fotocopias", ""], ["ESCARAPELA MOÑO  X 24", "Escarapelas", ""], ["ESCARAPELA MOÑO X1", "Escarapelas", ""], ["ESCARAPELA REDONDA BOTON  X24", "Escarapelas", ""], ["ESCARAPELA REDONDA BOTON X 1", "Escarapelas", ""], ["ESCUADRA ESCOLAR 30 CM", "Reglas", ""], ["ESCUADRA ESCOLAR TRANSP 20CM", "Reglas", ""], ["ESCUADRA TECNICA 25CM", "Reglas", ""], ["ESCUADRA TECNICA 30CM", "Reglas", ""], ["ESCUADRA TECNICA 35CM", "Reglas", ""], ["ESCUADRA TECNICA MULTIUSO", "Reglas", ""], ["ESTILOGRAFO DESCARTABLE", "Marcadores", ""], ["ETIDATA LASER A4 ESTUCHE", "Etiquetas autoadhesivas", ""], ["ETIDATA LASER X 1 PL", "Etiquetas autoadhesivas", ""], ["ETIQUETA ENVIO X 1", "Etiquetas autoadhesivas", ""], ["ETIQUETA ESCOLAR DIBUJOS X3", "Etiquetas autoadhesivas", ""], ["ETIQUETA ESCOLAR PLANCHA", "Etiquetas autoadhesivas", ""], ["ETIQUETA ESCOLAR XCAJA", "Etiquetas autoadhesivas", ""], ["ETIQ ETIQUETADORA BLANCA EZCO", "Etiquetas autoadhesivas", ""], ["ETIQ ETIQUETADORA FLUO", "Etiquetas autoadhesivas", ""], ["ETIQUETA FRAGIL PLANCHA X 2", "Etiquetas autoadhesivas", ""], ["ETIQUETAS LISAS X CAJA", "Etiquetas autoadhesivas", ""], ["ETIQUETAS LISAS X1", "Etiquetas autoadhesivas", ""], ["FASTIX X25GRS TRANSP", "Pegamentos", ""], ["FICHAS 1 X100", "General", ""], ["FICHAS 2 X100", "General", ""], ["FICHAS 3 X 100", "General", ""], ["FICHAS 3 X1", "General", ""], ["FICHAS 3 X10 CU", "General", ""], ["FICHERO 1 CON TAPA 600F  ART404 7122 OFERTA", "General", ""], ["FICHERO 1 SIN TAPA 600F ART7022 OFERTA", "General", ""], ["FICHERO 2 SIN TAPA 2100F ART 7036 OFERTA", "General", ""], ["FICHERO 3 SIN TAPA 600F ART7042", "General", ""], ["FOLIOS A4 100 MICRONES CAJA X 100", "Folios", ""], ["FOLIOS A4 100 MICRONES X 10 CU", "Folios", ""], ["FOLIOS A4 100 MICRONES X1", "Folios", ""], ["FOLIOS A4 POLIPR X1", "Folios", ""], ["FOLIOS A4 POLIPR X10 CU", "Folios", ""], ["FOLIOS A4 POLIPR X100", "Folios", ""], ["FOLIOS ESCOLGRUESO X 1 ART 959", "Folios", ""], ["FOLIOS ESCOLGRUESO X 10 ART959", "Folios", ""], ["FOLIOS OF 100 MICRONES CAJA X 100", "Folios", ""], ["FOLIOS OF 100 MICRONES X1", "Folios", ""], ["FOLIOS OF 100 MICRONES  X10 CU", "Folios", ""], ["FOLIOS OF POLIPR X1", "Folios", ""], ["FOLIOS OF POLIPR X10 CU", "Folios", ""], ["FOLIOS OF POLIPR X100", "Folios", ""], ["FOTOCOPIAS BLANCO Y NEGRO", "Fotocopias", ""], ["FUNDA CARPETA PVC", "General", ""], ["FUNDA CUADERNO ABC PVC", "General", ""], ["FUNDA CUADERNO PVC", "General", ""], ["GIBRE", "General", ""], ["GOMA 2 BANDERAS 211 X1", "Gomas de borrar", ""], ["GOMA 2 BANDERAS 300036X1", "Gomas de borrar", ""], ["GOMA EVA GLITTER 45X60", "Goma Eva", ""], ["GOMA EVA 45X60", "Goma Eva", ""], ["GOMA MAPED ESSENTIAL", "Gomas de borrar", ""], ["GOMA MIGA PAN", "Gomas de borrar", ""], ["GOMA STAEDT X1 PLAST 526", "Gomas de borrar", ""], ["GOMA STAEDTLER RASOR X1 ESCOBILLA", "Gomas de borrar", ""], ["GOMA STAEDTLER REP X1", "Gomas de borrar", ""], ["GOMA STAEDTLER X1 DUO PLAST", "Gomas de borrar", ""], ["HILO CHORICERO GDE X 1", "Hilos", ""], ["HILO OVILLO GDE ALGODON X1", "Hilos", ""], ["HILO POLIPROP CHATO 2 200 KG", "Hilos", ""], ["HILO POLIPROPR MED 400G", "Hilos", ""], ["HILO SISAL CHICO 30 M", "Hilos", ""], ["HOJA PLASTIFICAR", "General", ""], ["HOJA PLASTIFICAR FRIO 37X50", "General", ""], ["ILUSTRACION A4 145 GS PAQX25", "Resmas", ""], ["ILUSTRACION A4 145 GS X1", "Resmas", ""], ["ILUSTRACION A4 145 GS X10 CU", "Resmas", ""], ["IMAN PLANCHA A4", "Imanes", ""], ["IMAN REDONDO 12 MM X 1", "Imanes", ""], ["IMAN REDONDO 20 MM X 1", "Imanes", ""], ["IMAN SIFAP REDONDO X12", "Imanes", ""], ["IMPRESIONES BLANCO Y NEGRO", "Fotocopias", ""], ["INDICE PLAST A4 1 AL 31", "General", ""], ["INDICE TELADO A4", "General", ""], ["INDICE TELADO OFICIO", "General", ""], ["JUEGO GEOMETRIA CON COMPAS", "General", ""], ["JUEGO GEOMETRIA MAPED ECO 3 PIEZAS", "General", ""], ["JUEGO GEOMETRIA MAPED FLEX X 3", "General", ""], ["JUEGO GEOMETRIA MAPED X 4", "General", ""], ["AGENDA KATANA 6 MEDIANA 2027", "Agendas y Calendarios", ""], ["AGENDA KATANA GRANDE 2027", "Agendas y Calendarios", ""], ["LA GOTITA CHICA COMUN", "Pegamentos", ""], ["LA GOTITA GEL", "Pegamentos", ""], ["LACRE X1 EUREKA", "General", ""], ["LAMINA PLAST GDE 60X96X1", "General", ""], ["LANZAMINAS 05 FILGO 205", "Lanzaminas", ""], ["LANZAMINAS 05 FILGO REAL GRIP", "Lanzaminas", ""], ["LANZAMINAS 05 PIZZINI 1461", "Lanzaminas", ""], ["LANZAMINAS 07 FILGO 207", "Lanzaminas", ""], ["LANZAMINAS 2 MM PIZZINI 1468", "Lanzaminas", ""], ["LAPIZ CON GOMA BIC", "Lápices", ""], ["LAPIZ FABER GRIP X1", "Lápices", ""], ["LAPIZ FANTASIA CON GOMA", "Lápices", ""], ["LAPIZ X 1 BIC", "Lápices", ""], ["LAPIZ X 1 FABER", "Lápices", ""], ["LAPIZ X 1 MAPED", "Lápices", ""], ["LAPIZ X 1 NORIS", "Lápices", ""], ["LAPIZ X 1 TRADITION", "Lápices", ""], ["LAPIZ X 12 BIC", "Lápices", ""], ["LAPIZ X 12 BIC GOMA", "Lápices", ""], ["LAPIZ X 12 FABER", "Lápices", ""], ["LAPIZ X 12 NORIS", "Lápices", ""], ["LIBRETA ESPIRAL 4020 NORTE", "Libretas", ""], ["LIBRETA ESPIRAL 7030 NORTE", "Libretas", ""], ["LIBRETA ESPIRAL 7050 NORTE", "Libretas", ""], ["LIBRETA ESPIRAL 7070 NORTE", "Libretas", ""], ["LIBRETA ESPIRAL INDICE 4020 NORTE", "Libretas", ""], ["LIBRETA ESPIRAL IND 4040 NORTE", "Libretas", ""], ["LIBRETA ESPIRAL INDICE 4060 NORTE", "Libretas", ""], ["LIBRETA NORTE 401", "Libretas", ""], ["LIBRETA NORTE 402", "Libretas", ""], ["LIBRETA NORTE HULE 90", "Libretas", ""], ["LIBRO ACTAS OFICIO TAPA NEGRA 200 FS", "Libros contables", ""], ["LIBRO ACTAS RAB 200 FS", "Libros contables", ""], ["LIBRO BANCOS TF RAB", "Libros contables", ""], ["LIBRO DIARIO CAJA INVENTARIO RAB 2M", "Libros contables", ""], ["LIBRO DIARIO CAJA TF RAB OFICIO", "Libros contables", ""], ["LIBRO DIARIO TF CHICO RAB", "Libros contables", ""], ["LIBRO PINTAR STICKERS", "General", ""], ["LIBRO TRAVERS RAB 200 FS 55902", "Libros contables", ""], ["LOMO X 1", "Biblioratos", ""], ["LOMOS PAQ X 20", "Biblioratos", ""], ["LUPA 60MM", "General", ""], ["LUPA 75 MM", "General", ""], ["LUPA 90 MM", "General", ""], ["MAPA NRO 3 COMUN COLOR", "Mapas", ""], ["MAPA NRO 5 COMUN COLOR", "Mapas", ""], ["MAPA NRO 6 COLOR", "Mapas", ""], ["MARCADOR EDDING 1200", "Marcadores", ""], ["MARCADOR PIZARRA EDDING 160", "Marcadores", ""], ["MARCADOR EDDING 400 FINO INDELEBLE", "Marcadores", ""], ["MARCADOR EZCO X 10", "Marcadores", ""], ["MARCADOR EZCO X 6", "Marcadores", ""], ["MARCADOR FILGO 040 FINO INDELEBLE", "Marcadores", ""], ["MARCADOR FILGO 041 ULTRAFINO INDELEBLE", "Marcadores", ""], ["MARCADOR FILGO JUMBO X 10", "Marcadores", ""], ["MARCADOR FILGO X 10", "Marcadores", ""], ["MARCADOR FILGO X 20", "Marcadores", ""], ["MARCADOR MICROFIBRA X 1", "Marcadores", ""], ["MARCADOR MICROFIBRA X 10", "Marcadores", ""], ["MARCADOR MICROFIBRA X 4", "Marcadores", ""], ["MARCADOR PELIKAN 710 INDELEBLE NEGRO", "Marcadores", ""], ["MARCADOR PELIKAN 711 INDELEBLE NEGRO", "Marcadores", ""], ["MARCADOR TRABI 410 411 INDELEBLE", "Marcadores", ""], ["MARCADOR TRABI 420 PELIKAN 420 AL AGUA", "Marcadores", ""], ["MARCADOR TRABI MARKALL", "Marcadores", ""], ["MENSUAL 32X45 CAL 03 2027", "Agendas y Calendarios", ""], ["MENSUAL 46X64 CAL04 2027", "Agendas y Calendarios", ""], ["MENSUAL CAL 01 23X32 APAIS 2027", "Agendas y Calendarios", ""], ["MENSUAL CAL06 16X23 APAIS 2027", "Agendas y Calendarios", ""], ["MENSUAL OF VERT 23x32 CAL 02 2027", "Agendas y Calendarios", ""], ["MEZCLADOR 10 CAV EZCO", "Pinturería", ""], ["MEZCLADOR 6 CAV", "Pinturería", ""], ["MINAS 2 MM 6B X 1", "Minas", ""], ["MINAS 2 MM PIZZINI X 6", "Minas", ""], ["MINAS 2MM X 12", "Minas", ""], ["MINAS 2MM X1", "Minas", ""], ["MINAS COMPAS TUBO X12", "Minas", ""], ["MINAS LAPIZ 05 Y 07", "Minas", ""], ["MOJADEDO SIFAP", "General", ""], ["MOJADEDO SIFAP BOLILLA", "General", ""], ["MOUSE INALAMBRICO GTC", "Electrónica", ""], ["MOUSE OPTICO COMUN", "Electrónica", ""], ["MOUSE PAD APOYA MUNECA", "Electrónica", ""], ["MOUSE PAD LISO COMUN", "Electrónica", ""], ["NAIPES CASINO X 40", "General", ""], ["NAIPES CASINO X 50", "General", ""], ["OJALILLOS PAPEL CAJA X30PLANCHAS", "Etiquetas Autoadhesivas", ""], ["OJALILLOS PAPEL X1 PL", "Etiquetas Autoadhesivas", ""], ["OPALINA TELADA 200 GS A4 X 1", "Resmas", ""], ["OPALINA TELADA 200 GS A4 X10 CADA UNA", "Resmas", ""], ["ORGANIZADOR ESCRITORIO METAL", "General", ""], ["PALITOS BROCHETTE X 10", "General", ""], ["PALITOS BROCHETTE X 50", "General", ""], ["PALITOS DE HELADO X50", "General", ""], ["PALITOS HELADO COLOR X 50", "General", ""], ["PAPEL ARAÑA X1", "Papeles", ""], ["PAPEL BARRILETE X1", "Papeles", ""], ["PAPEL CALCO 35x50 90 GSX1", "Papeles", ""], ["PAPEL CALCO A4 90 GS", "Papeles", ""], ["PAPEL CELOFAN COLOR GDE 70X90", "Papeles", ""], ["PAPEL CELOFAN TRANSP 70X90 X1", "Papeles", ""], ["PAPEL DIBUJO 35X50 X 1", "Papeles", ""], ["PAPEL DIBUJO 35X50 X10", "Papeles", ""], ["PAPEL DIBUJO A3 297X42  CU", "Papeles", ""], ["PAPEL DIBUJO A3 297X42 X10", "Papeles", ""], ["PAPEL LUNARES", "Papeles", ""], ["PAPEL MADERA 80 GS x1 85X120", "Papeles", ""], ["PAPEL MANTECA", "Papeles", ""], ["PAPEL MISIONERO 130 GS X 1", "Papeles", ""], ["PAPEL MOLDE X1", "Papeles", ""], ["PAPEL PLASTIFICADO", "Papeles", ""], ["PAPEL ROMANI 32X44 X 1", "Papeles", ""], ["PAPEL ROMANI 32X44 X 10", "Papeles", ""], ["PAPEL SECANTE CHICO", "Papeles", ""], ["PAPEL SEDA BLANCO X1", "Papeles", ""], ["PAPEL CREPE", "Papeles", ""], ["PAPEL FOTOGRAFICO X 1", "Papeles", ""], ["PAPEL FOTOGRAFICO X 20", "Papeles", ""], ["PAPEL GLASE METAL SOBRE 10X10", "Papeles", ""], ["PAPEL GLASE SOBRE COMUN FLUO 10X10", "Papeles", ""], ["PAPEL MADERA 60 GS", "Papeles", ""], ["PAPEL MISIONERO A4 130 GS x 10", "Papeles", ""], ["PEN DRIVE 16 GB KINGSTON", "Electrónica", ""], ["PEN DRIVE 32 GB KINGSTON", "Electrónica", ""], ["PEN DRIVE 64 GB KINGSTON", "Electrónica", ""], ["PERFORADORA 1 PERF KANGARO", "Perforadoras", ""], ["PERFORADORA BS 102 40 HS", "Perforadoras", ""], ["PERFORADORA BS 103 18 HS", "Perforadoras", ""], ["PERFORADORA BS 104 12 HS", "Perforadoras", ""], ["PERFORADORA MAPED ESSENTIAL 10 HS", "Perforadoras", ""], ["PERFORADORA MAPED ESSENTIAL 20 HS", "Perforadoras", ""], ["PERFORADORA MAPED ESSENTIAL 6 8", "Perforadoras", ""], ["PILA RELOJ A76", "Pilas", ""], ["PILAS 2016 2025 2032 364 377 389", "Pilas", ""], ["PILAS AA ENERGIZER X 1", "Pilas", ""], ["PILAS AA ENERGIZER X 4", "Pilas", ""], ["PILAS AAA ENERGIZER X1", "Pilas", ""], ["PILAS AAA ENERGIZER X4", "Pilas", ""], ["PILAS C ENERGIZER X1", "Pilas", ""], ["PILAS C ENERGIZER X2", "Pilas", ""], ["PILAS D ENERGIZER X1", "Pilas", ""], ["PILAS D ENERGIZER X2", "Pilas", ""], ["PIN ESCARAPELA METAL", "Escarapelas", ""], ["PINCEL AD 120 138 000", "Pinturería", ""], ["PINCEL CABO NAT 0 Y 1", "Pinturería", ""], ["PINCEL CABO NAT 10", "Pinturería", ""], ["PINCEL CABO NAT 12", "Pinturería", ""], ["PINCEL CABO NAT 2 Y 3", "Pinturería", ""], ["PINCEL CABO NAT 4 Y 5", "Pinturería", ""], ["PINCEL CABO NAT 6", "Pinturería", ""], ["PINCEL CABO NAT 8", "Pinturería", ""], ["PINCEL GOYA A 0 CABO NARANJA", "Pinturería", ""], ["PINCEL GOYA A 12 CABO NARANJA", "Pinturería", ""], ["PINCEL GOYA A 2 CABO NARANJA", "Pinturería", ""], ["PINCEL GOYA A 4 CABO NARANJA", "Pinturería", ""], ["PINCEL GOYA A 8 CABO NARANJA", "Pinturería", ""], ["PINCEL OLEO 577 NRO 0", "Pinturería", ""], ["PINCEL OLEO 577 NRO 10", "Pinturería", ""], ["PINCEL OLEO 577 NRO 12", "Pinturería", ""], ["PINCEL OLEO 577 NRO 14", "Pinturería", ""], ["PINCEL OLEO 577 NRO 16", "Pinturería", ""], ["PINCEL OLEO 577 NRO 18", "Pinturería", ""], ["PINCEL OLEO 577 NRO 2", "Pinturería", ""], ["PINCEL OLEO 577 NRO 20", "Pinturería", ""], ["PINCEL OLEO 577 NRO 4", "Pinturería", ""], ["PINCEL OLEO 577 NRO 6", "Pinturería", ""], ["PINCEL OLEO 577 NRO 8", "Pinturería", ""], ["PINCELETA STRIKMAN 3", "Pinturería", ""], ["PINCELETA STRIKMAN 5", "Pinturería", ""], ["PINCELETA STRIKMAN 7", "Pinturería", ""], ["PINCELETA STRIKMAN 9", "Pinturería", ""], ["PINCHAP PINTADO PASTEL", "General", ""], ["PINTORCITO", "General", ""], ["PINTURITAS X 12 BORRABLES FILGO", "Lápices de colores", ""], ["PINTURITAS X 12 CORTOS FILGO", "Lápices de colores", ""], ["PINTURITAS X 12 LARGOS FABER", "Lápices de colores", ""], ["PINTURITAS X 12 LARGOS FILGO PINTO", "Lápices de colores", ""], ["PINTURITAS X 12 LARGOS GIOTTO STILNOVO", "Lápices de colores", ""], ["PINTURITAS X 24 FILGO PINTO", "Lápices de colores", ""], ["PINTURITAS X 24 LARGOS FABER", "Lápices de colores", ""], ["PINTURITAS X 8 FLUO FILGO", "Lápices de colores", ""], ["PINZA GRAP 1050", "Abrochadoras", ""], ["PINZA GRAP 216", "Abrochadoras", ""], ["PINZA MINI IBICO 10", "Abrochadoras", ""], ["PINZA MIT 216 PINT", "Abrochadoras", ""], ["PINZA MIT 50 PINTADA", "Abrochadoras", ""], ["PINZA MIT 64 PINTADA", "Abrochadoras", ""], ["PISTOLA ENCOLADORA REPUESTO GRANDE X 1", "General", ""], ["PISTOLA ENCOLADORA CHICA SUPRABOND HX100", "General", ""], ["PISTOLA ENCOLADORA REPUESTO CHICO X1", "General", ""], ["PIZARRA BLANCA 30X40", "Pizarras", ""], ["PIZARRA BLANCA 40X60", "Pizarras", ""], ["PIZARRA BLANCA 60X80", "Pizarras", ""], ["PIZARRA CORCHO 40X60", "Pizarras", ""], ["PIZARRA CORCHO 60X80", "Pizarras", ""], ["PLANNER SEMANAL 2027", "Agendas y Calendarios", ""], ["PLANTILLA PIZZINI ARQUIGRAF PLANTEC", "General", ""], ["PLASTICOLA BRILLO 38 GS", "Pegamentos", ""], ["PLASTIFICADO", "General", ""], ["PLASTILINA  X 10 SURTIDO", "General", ""], ["PLASTILINA MODEL X1", "General", ""], ["PLUMIN", "General", ""], ["POLIPR 12X2010X25 X 1", "Bolsas", ""], ["POLIPR 12X2010X25 X 10", "Bolsas", ""], ["POLIPR 12X2010X25 X 100", "Bolsas", ""], ["POLIPR 15X2515X20 X 1", "Bolsas", ""], ["POLIPR 15X2515X20 X 10", "Bolsas", ""], ["POLIPR 15X2515X20 X 100", "Bolsas", ""], ["POLIPR 20X30 X 1", "Bolsas", ""], ["POLIPR 20X30 X 10", "Bolsas", ""], ["POLIPR 20X30 X 100", "Bolsas", ""], ["POLIPR 25X35 X 1", "Bolsas", ""], ["POLIPR 25X35 X 10", "Bolsas", ""], ["POLIPR 25X35 X 100", "Bolsas", ""], ["POLIPR 30X40 X 1", "Bolsas", ""], ["POLIPR 30X40 X 10", "Bolsas", ""], ["POLIPR 30X40 X 100", "Bolsas", ""], ["POLIPR 40X50 X 1", "Bolsas", ""], ["POLIPR 40X50 X 10", "Bolsas", ""], ["POLIPR 40X50 X 100", "Bolsas", ""], ["POLIPR 40X60 X 1", "Bolsas", ""], ["POLIPR 40X60 X 10", "Bolsas", ""], ["POLIPR 40X60 X 100", "Bolsas", ""], ["POLIPR 8X10 X 1", "Bolsas", ""], ["POLIPR 8X10 X 10", "Bolsas", ""], ["POLIPR 8X10 X 100", "Bolsas", ""], ["POLIPR 8X15  X 1", "Bolsas", ""], ["POLIPR 8X15 X10", "Bolsas", ""], ["POLIPR 8X15 X100", "Bolsas", ""], ["POLIPR 8X20 10X15 X1", "Bolsas", ""], ["POLIPR 8X20 10X15 X10", "Bolsas", ""], ["POLIPR 8X20 10X15 X100", "Bolsas", ""], ["PORCELANA FRIA 250 GS", "General", ""], ["PORCELANA FRIA 500 GS", "General", ""], ["PORTABLOCK A4 ACRILICO MARTIZ", "General", ""], ["PORTABLOCK A4 FIBROFACIL", "General", ""], ["PORTABLOCK ESQUELA FIBROFACIL", "General", ""], ["PORTABLOCK ESQUELITA FIBROFACIL", "General", ""], ["PORTABLOCK OF ACRILICO MARTIZ", "General", ""], ["PORTABLOCK OF FIBROFACIL", "General", ""], ["PORTACLIPS REDONDO", "General", ""], ["PORTACRED 55X90 CON BROCHE X 50", "General", ""], ["PORTACRED 55X90 CON BROCHE X10 CADA UNO", "General", ""], ["PORTACRED 55X95 CON BROCHE", "General", ""], ["PORTACRED 60X90 CADA UNO", "General", ""], ["PORTACRED 60X90 PAQ X 50", "General", ""], ["PORTACRED 65X95 CADA UNO", "General", ""], ["PORTACRED 65X95 PAQ X50", "General", ""], ["PORTACRED 75X105 CADA UNO", "General", ""], ["PORTACRED 75X105 PAQX50", "General", ""], ["PORTACRED 77X112 CADA UNO", "General", ""], ["PORTACRED 80X100 CON BROCHE X1", "General", ""], ["PORTACRED 85X115 CADA UNO", "General", ""], ["PORTACRED 85X115 PAQ X 20", "General", ""], ["PORTACRED 91X120 CADA UNO", "General", ""], ["PORTACRED 91X120 PAQ X20", "General", ""], ["PORTAPAPELES METAL", "General", ""], ["PORTAPLANOS PROFESIONAL CON CORREA", "General", ""], ["PORTAPLANOS PLASTICO", "General", ""], ["PORTARROLLO 30M EZCO CHICO", "General", ""], ["PORTARROLLO 30M EZCO MED", "General", ""], ["PORTARROLLO 60M EZCO", "General", ""], ["PORTARROLLO EMBALAR EZCO", "General", ""], ["PORTARROLLO OTA ESCOLAR PLASTICO", "General", ""], ["POSALAPIZ METAL", "General", ""], ["POSALAPIZ PIZZINI SPAZIO PLASTICO", "General", ""], ["POXIPOL 10 MINUTOS", "Pegamentos", ""], ["POXIRAN CHICO 23 GS", "Pegamentos", ""], ["POXIRAN COMUN 45 GS", "Pegamentos", ""], ["PUNAX A4 75 GS", "Resmas", ""], ["PUNZONES MADERA", "General", ""], ["REGLA 1 METRO ALTO IMP", "Reglas", ""], ["REGLA ESCOLAR 15CM", "Reglas", ""], ["REGLA ESCOLAR 20CM", "Reglas", ""], ["REGLA ESCOLAR 30CM", "Reglas", ""], ["REGLA FANTASIA", "Reglas", ""], ["REGLA MADERA 1 METRO", "Reglas", ""], ["REGLA MAPED ALUMINIO 30 CM", "Reglas", ""], ["REGLA MAPED ALUMINIO 40 CM", "Reglas", ""], ["REGLA MAPED FLEX 15 CM", "Reglas", ""], ["REGLA MAPED FLEX 20", "Reglas", ""], ["REGLA MAPED FLEX 30 CM", "Reglas", ""], ["REGLA TECNICA 20CM", "Reglas", ""], ["REGLA TECNICA 30CM", "Reglas", ""], ["REGLA TECNICA 40CM", "Reglas", ""], ["REGLA TECNICA 50CM", "Reglas", ""], ["REPUESTO AGENDA 7 SEMANAL CITANOVA 2027", "Agendas y Calendarios", ""], ["REPUESTO AGENDA 8  DIARIO MORGAN 2027", "Agendas y Calendarios", ""], ["REPUESTO AGENDA 8 SEMANAL MORGAN 185 2027", "Agendas y Calendarios", ""], ["REPUESTO N3 BLANCO X8", "Blocks y Repuestos de dibujo", ""], ["REPUESTO N3 CALCAR 1028X 6", "Blocks y Repuestos de dibujo", ""], ["REPUESTO N3 CALIGRAFIA", "Repuestos de hojas", ""], ["REPUESTO N3 COLOR X 6", "Blocks y Repuestos de dibujo", ""], ["REPUESTO N3 CONTAB RIVADAVIA", "Repuestos de hojas", ""], ["REPUESTO N3 EXITO X48", "Repuestos de hojas", ""], ["REPUESTO N3 EXITO X96", "Repuestos de hojas", ""], ["REPUESTO N3 MILIM X8", "Repuestos de hojas", ""], ["REPUESTO N3 MUSICA X8", "Repuestos de hojas", ""], ["REPUESTO N3 NEGRO X6", "Blocks y Repuestos de dibujo", ""], ["REPUESTO N3 RIVADAVIA X24", "Repuestos de hojas", ""], ["REPUESTO N3 RIVADAVIA X48", "Repuestos de hojas", ""], ["REPUESTO N3 RIVADAVIA X96", "Repuestos de hojas", ""], ["REPUESTO N5 BLANCO X8", "Blocks y Repuestos de dibujo", ""], ["REPUESTO N5 CALCAR 1028 X 6", "Repuestos de hojas", ""], ["REPUESTO N5 COLOR 1028 X 6", "Blocks y Repuestos de dibujo", ""], ["REPUESTO N5 CONTABILIDAD MILIM", "Repuestos de hojas", ""], ["REPUESTO N5 NEGRO 1028", "Blocks y Repuestos de dibujo", ""], ["REPUESTO N6 BLANCO X8", "Blocks y Repuestos de dibujo", ""], ["REPUESTO N6 COLOR", "Blocks y Repuestos de dibujo", ""], ["REPUESTO N6 NEGRO 1028", "Blocks y Repuestos de dibujo", ""], ["RESALTADOR FINO TRABI", "Resaltadores", ""], ["RESALTADOR TRABI", "Resaltadores", ""], ["RESALTADOR TRABI PASTEL X 4", "Resaltadores", ""], ["REVESTIMIENTO AUTOADHESIVO 45 CM LISO XM", "Contac", ""], ["REVESTIMIENTO AUTOADHESIVO 45 CM MADERA XM", "Contac", ""], ["REVESTIMIENTO AUTOADHESIVO 45 CM TRANSP XM", "Contac", ""], ["REVESTIMIENT AUTOADHESIVO 45 CM VIDRIO XM", "Contac", ""], ["RODILLO ESPUMA 75", "Pinturería", ""], ["ROLLER BORRABLE EZCO VISION", "Lapiceras", ""], ["ROLLER BORRABLE FILGO BORRAX SE FINO", "Lapiceras", ""], ["ROLLER FILGO 07", "Lapiceras", ""], ["ROLLER GEL GLITTER EZCO X 5", "Lapiceras", ""], ["ROLLER GEL GLITTER X 10 EZCO", "Lapiceras", ""], ["ROLLER SIGNO", "Lapiceras", ""], ["ROLLER UNI BALL EYE X1", "Lapiceras", ""], ["ROLLO NUMERADO P/TURNOS X2000", "General", ""], ["ROLLOS MAQ 37X50 X1", "Rollos de Máquina", ""], ["ROLLOS MAQ 37X50 X10", "Rollos de Máquina", ""], ["ROLLOS MAQ 44X50 X1", "Rollos de Máquina", ""], ["ROLLOS MAQ 44X50 X10", "Rollos de Máquina", ""], ["ROLLOS MAQ 57X20 TERMICOS X10", "Rollos de Máquina", ""], ["ROLLOS MAQ 57X30 DUPLICADO QUIMICO X10", "Rollos de Máquina", ""], ["ROLLOS MAQ 57x30 TERMICO X10", "Rollos de Máquina", ""], ["ROLLOS MAQ 57X30 X1", "Rollos de Máquina", ""], ["ROLLOS MAQ 57X30 X10", "Rollos de Máquina", ""], ["ROLLOS MAQ 60MM X1", "Rollos de Máquina", ""], ["ROLLOS MAQ 60X30 X10", "Rollos de Máquina", ""], ["ROLLOS MAQ 75X40 X10", "Rollos de Máquina", ""], ["ROLLOS MAQ 80X30 TERMICO PAQ X10", "Rollos de Máquina", ""], ["ROLLOS MAQ 80X70 TERMICO  PAQX10", "Rollos de Máquina", ""], ["SACABROCHESOCHE MIT JUNIOR", "General", ""], ["SACAPUNTAS BULBO MAPED", "General", ""], ["SACAPUNTAS FANTASIA REDONDO", "General", ""], ["SACAPUNTAS MAPED COLOR PEPS 2 BOCAS", "General", ""], ["SACAPUNTAS MAPED METAL SATELITE", "General", ""], ["SACAPUNTAS PLAST MAPED", "General", ""], ["SELLO 1 LINEA", "Sellos", ""], ["SELLO 1 LINEA MADERA 6 CM", "Sellos", ""], ["SELLO 1 LINEA MADERA 8 CM", "Sellos", ""], ["SELLO 2 LINEAS", "Sellos", ""], ["SELLO 2 LINEAS MADERA 12CM", "Sellos", ""], ["SELLO 2 LINEAS MADERA 6 CM", "Sellos", ""], ["SELLO 2 LINEAS MADERA 8 CM", "Sellos", ""], ["SELLO 3 LINEAS", "Sellos", ""], ["SELLO 3 LINEAS MADERA 6 CM", "Sellos", ""], ["SELLO 3 LINEAS MADERA 8 CM", "Sellos", ""], ["SELLO 4 LINEAS", "Sellos", ""], ["SELLO 4 LINEAS MADERA 6 CM", "Sellos", ""], ["SELLO 4 LINEAS MADERA 8 CM", "Sellos", ""], ["SELLO 5 LINEAS", "Sellos", ""], ["SELLO 5 LINEAS MADERA 6 CM", "Sellos", ""], ["SELLO 5 LINEAS MADERA 8 CM", "Sellos", ""], ["SELLO 6 LINEAS", "Sellos", ""], ["SELLO 6 LINEAS MADERA 6 CM", "Sellos", ""], ["SELLO 6 LINEAS MADERA 8 CM", "Sellos", ""], ["SELLO 7 LINEAS", "Sellos", ""], ["SELLO 7 LINEAS MADERA 6 CM", "Sellos", ""], ["SELLO 7 LINEAS MADERA 8 CM", "Sellos", ""], ["SELLO AUT 5,5 X 3,5 CON RECUADRO", "Sellos", ""], ["SELLO AUT COLOP", "Sellos", ""], ["SELLO AUT PROF 2001 15X40", "Sellos", ""], ["SELLO AUT PROF 2002 18X46", "Sellos", ""], ["SELLO AUT PROF 2003 24X61", "Sellos", ""], ["SELLO AUT TRAXX 14X38", "Sellos", ""], ["SELLO AUT TRAXX 18X48", "Sellos", ""], ["SELLO AUT TRAXX 22X58", "Sellos", ""], ["SELLO AUT TRAXX 38X75", "Sellos", ""], ["SELLO AUT TRAXX 9X25", "Sellos", ""], ["SELLO AUT TRAXX BOLSILLO 14X38", "Sellos", ""], ["SELLO AUT TRODAT 4911 P4 38X14", "Sellos", ""], ["SELLO AUT TRODAT 4912 47X18", "Sellos", ""], ["SELLO AUT TRODAT 4913 58X22", "Sellos", ""], ["SELLO CABO MADERA", "Sellos", ""], ["SELLO CABO SOLO", "Sellos", ""], ["SELLO CON RECUADRO", "Sellos", ""], ["SELLO FANTASIA X 6", "Sellos", ""], ["SELLO FECH 3MM", "Sellos", ""], ["SELLO FECH 4MM", "Sellos", ""], ["SELLO FECH 5MM", "Sellos", ""], ["SELLO FECH AUT 3005 40X60", "Sellos", ""], ["SELLO FECHADOR AUTOMATICO SHINY S829", "Sellos", ""], ["SELLO REDONDO OVALADO", "Sellos", ""], ["SEÑALADOR PLAST X50", "General", ""], ["SEPARADOR CARTULINA (PAQ X 5)  X1", "Separadores", ""], ["SEPARADOR N3 DIBUJOS NENA", "Separadores", ""], ["SEPARADOR N3 DIBUJOS NENE", "Separadores", ""], ["SEPARADOR N3 PLAST", "Separadores", ""], ["SEPARADOR N3 RIVADAVIA", "Separadores", ""], ["SEPARADOR N3 RIVADAVIA OREJA", "Separadores", ""], ["SILICONA LIQUIDA 100 ML", "Pegamentos", ""], ["SOBRE ACOLCHADO 15X215 2545 X1", "Sobres papel madera", ""], ["SOBRE ACOLCHADO 270X395", "Sobres papel madera", ""], ["SOBRE CD X 1", "Sobres papel obra", ""], ["SOBRE COLOR 12X19 ORO PLATA X10", "Sobres regalo", ""], ["SOBRE COLOR METALIZADO 12X19 X10", "Sobres regalo", ""], ["SOBRE COLOR 14X20 ORO PLATA X10", "Sobres regalo", ""], ["SOBRE COLOR METALIZADO 14X20 X 10", "Sobres regalo", ""], ["SOBRE COLOR COMUN X 10 10X15 AMARILLO", "Sobres regalo", ""], ["SOBRE COLOR COMUN X 10 14X20", "Sobres regalo", ""], ["SOBRE COLOR COMUN X10 12X19", "Sobres regalo", ""], ["SOBRE COLOR COMUN X10 7X10 8X12", "Sobres regalo", ""], ["SOBRE COLOR COMUN X10 OF AMER INGLES", "Sobres regalo", ""], ["SOBRE COLOR TARJ 7X10 ORO PLATA", "Sobres regalo", ""], ["SOBRE COMERCIAL 80 GS  X10 CADA UNO", "Sobres papel obra", ""], ["SOBRE COMERCIAL 80 GS CAJA X500", "Sobres papel obra", ""], ["SOBRE COMERCIAL 80 GS X1 114X162", "Sobres papel obra", ""], ["SOBRE COMERCIAL X100 65GS OFERTA", "Sobres papel obra", ""], ["SOBRE COMERCIAL X50 65 GS OFERTA", "Sobres papel obra", ""], ["SOBRE MANILA A4 229X324X1", "Sobres papel madera", ""], ["SOBRE MANILA A4 229X324X10 CU", "Sobres papel madera", ""], ["SOBRE MANILA A4 229X324X100 2009", "Sobres papel madera", ""], ["SOBRE MANILA NRO 1 X 1 13X19", "Sobres papel madera", ""], ["SOBRE MANILA NRO 1 X 10 CU", "Sobres papel madera", ""], ["SOBRE MANILA NRO 1 X100", "Sobres papel madera", ""], ["SOBRE MANILA NRO 10 X1 37X45", "Sobres papel madera", ""], ["SOBRE MANILA NRO 10 X10 CU", "Sobres papel madera", ""], ["SOBRE MANILA NRO 10 X100", "Sobres papel madera", ""], ["SOBRE MANILA NRO 2 BIS X1 13X25", "Sobres papel madera", ""], ["SOBRE MANILA NRO 2 Y 2BIS X10 CU", "Sobres papel madera", ""], ["SOBRE MANILA NRO 2 Y 2BIS X100", "Sobres papel madera", ""], ["SOBRE MANILA NRO 3 X1 16X23", "Sobres papel madera", ""], ["SOBRE MANILA NRO 3 X10 CU", "Sobres papel madera", ""], ["SOBRE MANILA NRO 3 X100", "Sobres papel madera", ""], ["SOBRE MANILA NRO 4 X1 19X24", "Sobres papel madera", ""], ["SOBRE MANILA NRO 4 X10 CU", "Sobres papel madera", ""], ["SOBRE MANILA NRO 4 X100 2006", "Sobres papel madera", ""], ["SOBRE MANILA NRO 5 X1 20X28", "Sobres papel madera", ""], ["SOBRE MANILA NRO 5 X10 CU", "Sobres papel madera", ""], ["SOBRE MANILA NRO 5 X100 20X28", "Sobres papel madera", ""], ["SOBRE MANILA NRO 7 X1 25X35", "Sobres papel madera", ""], ["SOBRE MANILA NRO 7 X10 CADA UNO", "Sobres papel madera", ""], ["SOBRE MANILA NRO 7 X100 2010", "Sobres papel madera", ""], ["SOBRE MANILA NRO 8 X1 27X37", "Sobres papel madera", ""], ["SOBRE MANILA NRO 8 X10 CU", "Sobres papel madera", ""], ["SOBRE MANILA NRO 8 X100 2011", "Sobres papel madera", ""], ["SOBRE MANILA NRO 9 X1 30X40", "Sobres papel madera", ""], ["SOBRE MANILA NRO 9 X10 CU", "Sobres papel madera", ""], ["SOBRE MANILA NRO 9 X100 30X40 2011", "Sobres papel madera", ""], ["SOBRE OBRA 16X23 X1", "Sobres papel obra", ""], ["SOBRE OBRA 16X23 X10 CU", "Sobres papel obra", ""], ["SOBRE OBRA 16X23 X100", "Sobres papel obra", ""], ["SOBRE OBRA A4 229X324 X1", "Sobres papel obra", ""], ["SOBRE OBRA A4 229X324 X10 CU", "Sobres papel obra", ""], ["SOBRE OBRA A4 229X324 X100", "Sobres papel obra", ""], ["SOBRE OBRA19X24 X1", "Sobres papel obra", ""], ["SOBRE OBRA19X24X10 CU", "Sobres papel obra", ""], ["SOBRE OBRA19X24X100", "Sobres papel obra", ""], ["SOBRE OBRA20X28X1", "Sobres papel obra", ""], ["SOBRE OBRA20X28X10 CU", "Sobres papel obra", ""], ["SOBRE OBRA20X28X100", "Sobres papel obra", ""], ["SOBRE OBRA24X30X1", "Sobres papel obra", ""], ["SOBRE OBRA24X30X10 CU", "Sobres papel obra", ""], ["SOBRE OBRA24X30X100", "Sobres papel obra", ""], ["SOBRE OBRA25X35X1", "Sobres papel obra", ""], ["SOBRE OBRA25X35X10 CU", "Sobres papel obra", ""], ["SOBRE OBRA25X35X100", "Sobres papel obra", ""], ["SOBRE OBRA27X37X1", "Sobres papel obra", ""], ["SOBRE OBRA27X37X10 CU", "Sobres papel obra", ""], ["SOBRE OBRA27X37X100", "Sobres papel obra", ""], ["SOBRE OF INGL 80 GS X500", "Sobres papel obra", ""], ["SOBRE OF INGLX1 CU 12X235", "Sobres papel obra", ""], ["SOBRE OF INGLX10 CU", "Sobres papel obra", ""], ["SOBRE OF INGX50 OFERTA", "Sobres papel obra", ""], ["SOBRE PLAST CON BOTON A4", "Sobres plásticos", ""], ["SOBRE PLAST CON BOTON HILO A5 ESQUELA", "Sobres plásticos", ""], ["SOBRE PLAST CON BOTON OF", "Sobres plásticos", ""], ["SOBRE PLAST HILO A4 X 1", "Sobres plásticos", ""], ["SOBRE PLAST HILO OF X 1", "Sobres plásticos", ""], ["SOBRE PLAST ZIPLOC A4", "Sobres plásticos", ""], ["SOBRE PLAST ZIPLOC A5", "Sobres plásticos", ""], ["SOBRE RETRATO 1 X1 CU 125X19", "Sobres papel obra", ""], ["SOBRE RETRATO 1 X10 CU", "Sobres papel obra", ""], ["SOBRE RETRATO 14X20 X1", "Sobres papel obra", ""], ["SOBRE RETRATO 14X20 X10 CU", "Sobres papel obra", ""], ["SOBRE RETRATO 16X16 X 10 CADA UNO", "Sobres papel obra", ""], ["SOBRE RETRATO 16X16 X1", "Sobres papel obra", ""], ["SOBRE RETRATO 2 X1 CU 15X235", "Sobres papel obra", ""], ["SOBRE RETRATO 2 X10 CU", "Sobres papel obra", ""], ["SOBRE TARJETA X 1 CU 7 X 105", "Sobres papel obra", ""], ["SOBRE TARJETA X 10 CU", "Sobres papel obra", ""], ["SOBRE TARJETA X 250", "Sobres papel obra", ""], ["STICKERS", "General", ""], ["SUPERCLIPS 19MM X 1 N1", "General", ""], ["SUPERCLIPS 19MM X 12 N1", "General", ""], ["SUPERCLIPS 25MM X 1 N2", "General", ""], ["SUPERCLIPS 25MM X 12 N2", "General", ""], ["SUPERCLIPS 32MM X 1 N3", "General", ""], ["SUPERCLIPS 32MM X 12 N3", "General", ""], ["SUPERCLIPS 41MM X 1 N4", "General", ""], ["SUPERCLIPS 41MM X 12 N4", "General", ""], ["SUPERCLIPS 51MM X 1 N5", "General", ""], ["SUPERCLIPS 51MM X 12 N5", "General", ""], ["TABLA PERIODICA", "General", ""], ["TACO 9X9 BLANCO", "General", ""], ["TACO 9X9 COLOR", "General", ""], ["TACO ARRANQUE 4 2027", "Agendas y Calendarios", ""], ["TACO CALENDARIO MORGAN 2027", "Agendas y Calendarios", ""], ["TACO FINANCIERO MORGAN 2027", "Agendas y Calendarios", ""], ["TALONARIO AUTOMOTOR CONVERPEL", "Talonarios", ""], ["TALONARIO HUSARES PRESUPUESTO GDE DUPL 1813", "Talonarios", ""], ["TALONARIO HUSARES PRESUPESUPUESTO GDE TRIP 1613", "Talonarios", ""], ["TALONARIO HUSARES RECIBO DUPL 825", "Talonarios", ""], ["TALONARIO PAGARE DOLARES TALOFFICE 404", "Talonarios", ""], ["TALONARIO PAGARE PESOS PB 001", "Talonarios", ""], ["TALONARIO PRESUPUESTO CHICO ECONOMICO", "Talonarios", ""], ["TALONARIO PRESUPUESTO GDE DUPL ECONOMICO", "Talonarios", ""], ["TALONARIO RECIBO CHICO CONGRESO", "Talonarios", ""], ["TALONARIO RECIBO EXPENSAS PB", "Talonarios", ""], ["TALONARIO RECIBO MINON CONGRESO", "Talonarios", ""], ["TALONARIO RECIBO PB MED", "Talonarios", ""], ["TALONARIO VALE PB 001", "Talonarios", ""], ["TALONARIO 1 AL 100", "Talonarios", ""], ["TALONARIO 1 AL 1000", "Talonarios", ""], ["TALONARIO 1 AL 200 X 1", "Talonarios", ""], ["TALONARIO 1 AL 300 X 1", "Talonarios", ""], ["TANQUE PARKER BOLIGRAFO", "Tanques para lapicera", ""], ["TANQUE PARKER ROLLER", "Tanques para lapicera", ""], ["TANQUE ROLLER BORRABLE FILGO SE", "Tanques para lapicera", ""], ["TANQUE ROLLER EZCO VISION", "Tanques para lapicera", ""], ["TANQUE TIPO CROSS FILGO", "Tanques para lapicera", ""], ["TANQUE TIPO PARKER FILGO", "Tanques para lapicera", ""], ["TECLADO USB NOGA", "Electrónica", ""], ["TELGOPOR PLANCHA 50 X 100 20MM", "Telgopor", ""], ["TELGOPOR PLANCHA 50 X 50 20MM", "Telgopor", ""], ["TELGOPOR ESFERA N10", "Telgopor", ""], ["TELGOPOR ESFERA N6", "Telgopor", ""], ["TELGOPOR ESFERA N8", "Telgopor", ""], ["TEMPERA MAPED FLUO 250 CC", "Pinturería", ""], ["TEMPERA POMO X 1", "Pinturería", ""], ["TEMPERA POMO SURTIDA X 10", "Pinturería", ""], ["TEMPERA POTE 250 GS", "Pinturería", ""], ["TIJERA EZCO 13 CM ZURDOS", "Tijeras", ""], ["TIJERA EZCO PEKES 12 CM", "Tijeras", ""], ["TIJERA MAPED 13 CM ESSENTIAL", "Tijeras", ""], ["TIJERA MAPED 17 CM ADVANCED", "Tijeras", ""], ["TIJERA MAPED 17 CM ESSENTIALS", "Tijeras", ""], ["TIJERA MAPED 21 CM ADVANCED", "Tijeras", ""], ["TIJERA MAPED 21 CM ESSENTIALS", "Tijeras", ""], ["TIJERA MAPED ULTIMATE 21 CM", "Tijeras", ""], ["TIJERA SERRUCHO", "Tijeras", ""], ["TINTA CHINA DIBUJO NEGRO COLOR", "General", ""], ["TINTA CHINA DIBUJO ORO PLATA", "General", ""], ["TINTA SELLOS PAGODA CHICA", "General", ""], ["TINTA SELLOS PELIKAN 4K 28 CC", "General", ""], ["TINTA SELLOS ROLLON PELIK70 CC", "General", ""], ["TIZAS BLANCAS X1", "General", ""], ["TIZAS BLANCAS X12", "General", ""], ["TIZAS BLANCAS X144", "General", ""], ["TIZAS COLOR X12", "General", ""], ["TIZAS COLOR X144", "General", ""], ["TRANSPORTADOR MAPED ESCOLAR 180", "Reglas", ""], ["TRANSPORTADOR PIZZINI 360", "Reglas", ""], ["TRANSPORTADOR PIZZINI TECNICO 180", "Reglas", ""], ["UHU BARRA 10 GS", "Pegamentos", ""], ["UHU BARRA 21 GRS", "Pegamentos", ""], ["UHU BARRA 40 GRS", "Pegamentos", ""], ["UHU UNIVERSAL 125 ML", "Pegamentos", ""], ["UHU UNIVERSAL 35 ML", "Pegamentos", ""], ["UNIPOX 100 ML", "Pegamentos", ""], ["UNIPOX 25 ML", "Pegamentos", ""], ["VOLIGOMA 30ML X 1", "Pegamentos", ""], ["VOLIGOMA 30ML X 12", "Pegamentos", ""], ["VOLIGOMA 50ML X 1", "Pegamentos", ""], ["VOLIGOMA 50ML X 12", "Pegamentos", ""]];
+    // Opciones desplegables reales extraídas de las validaciones del Excel (117 productos)
+    const variantesPorProducto = {
+      "ACRILICO ETERNA CREATIVA 50 CC": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "AMARILLO MEDIO",
+                  "ANARANJADO",
+                  "AZUL TALO ALFA",
+                  "AZUL TALO BETA",
+                  "AZUL ULTRAMAR",
+                  "BLANCO",
+                  "CELESTE BANDERA",
+                  "CHOCOLATE",
+                  "COBRE",
+                  "FUSCIA",
+                  "LAVANDA",
+                  "LILA",
+                  "NEGRO",
+                  "ORO ANTIGUO",
+                  "ORO DUCADO",
+                  "PLATA",
+                  "ROJO DE CADMIO",
+                  "ROSADO",
+                  "VERDE INGLÉS",
+                  "VERDE MANZANA",
+                  "VERDE TALO",
+                  "VIOLETA"
+            ]
+      },
+      "ADHESIVO GLITTER EZCO X 1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo"
+            ]
+      },
+      "ADHESIVO STA FLUO X1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rosa",
+                  "Verde",
+                  "Naranja"
+            ]
+      },
+      "AFICHE COLOR": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo",
+                  "Naranja",
+                  "Amarillo",
+                  "Verde Manzana",
+                  "Verde Oscuro",
+                  "Celeste",
+                  "Azul",
+                  "Rosa",
+                  "Marrón",
+                  "Blanco",
+                  "Negro",
+                  "Gris"
+            ]
+      },
+      "AFICHE FANTASIA": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rayas verde y rojo",
+                  "Rayas verde",
+                  "negro y oro",
+                  "Animales",
+                  "Princesas",
+                  "Capibara",
+                  "Dinosaurios",
+                  "Spiderman",
+                  "Cars"
+            ]
+      },
+      "BIC 1 MM  X 1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Rojo",
+                  "Verde",
+                  "Negro"
+            ]
+      },
+      "BIC 1MM CAJA X 50": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Rojo",
+                  "Verde",
+                  "Negro"
+            ]
+      },
+      "BIC FINE CAJA X 50": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "BIC FINE X 1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "BIC INTENSO 1 6 CAJA X 25": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "BIC INTENSO 16 X 1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "BIC LASER X 1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rosa",
+                  "Celeste",
+                  "Violeta"
+            ]
+      },
+      "BIC RONDO X 1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "BIC RONDO X 12": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "BOL FABER TRILUX X 50": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "BOL FABER X 1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "BOL FILGO FASTGRIP": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "BOL FILGO GINZA": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "BOL FILGO JASPER": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Oro & Negro",
+                  "Plata & Azul",
+                  "Plata"
+            ]
+      },
+      "BOL FILGO X 50": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "BOL FILGO X1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "BORRAMATE": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "BRILLANTINA SOBRES COMUN O FLUO": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rosa",
+                  "Verde",
+                  "Violeta",
+                  "Celeste",
+                  "Negro",
+                  "Dorado",
+                  "Rojo",
+                  "Naranja Fluo",
+                  "Verde Fluo",
+                  "Multicolor",
+                  "Plata",
+                  "Azul"
+            ]
+      },
+      "CARBONICO BORDADOS": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo",
+                  "Azul",
+                  "Amarillo",
+                  "Verde"
+            ]
+      },
+      "CARP 3 CORDON DIBUJOS": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "LOL",
+                  "River",
+                  "San Lorenzo",
+                  "Independiente",
+                  "Racing",
+                  "Boca",
+                  "Kevingston",
+                  "Surf",
+                  "Fortnite"
+            ]
+      },
+      "CARP 3 SOL ELAST COLOR": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo",
+                  "Verde Manzana",
+                  "Verde Oscuro",
+                  "Azul"
+            ]
+      },
+      "CARP 3 SOL ELAST PLASTIF 6": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo",
+                  "Azul",
+                  "Transparente"
+            ]
+      },
+      "CARP 3 SOL PLAST ELAST A4": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Verde",
+                  "Rosa",
+                  "Roja",
+                  "Violeta",
+                  "Celeste",
+                  "Transparente"
+            ]
+      },
+      "CARP 3 SOL PLAST ELAST OFICIO": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo",
+                  "Verde",
+                  "Violeta"
+            ]
+      },
+      "CARP 5 DIBUJOS": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Minnie",
+                  "Shopkins",
+                  "Corazón",
+                  "Flores",
+                  "River",
+                  "Spiderman",
+                  "Fortnite",
+                  "Capitán Ámerica",
+                  "Stranger Things",
+                  "Star Wars",
+                  "San Lorenzo",
+                  "Racing",
+                  "Boca"
+            ]
+      },
+      "CARP 5 POLIPR": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Negro",
+                  "Azul",
+                  "Rojo",
+                  "Transparente"
+            ]
+      },
+      "CARP BASE COLOR A4 X 1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "CARP BASE COLOR OF X 1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "CARP CART 3 SOL X 1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Verde",
+                  "Amarillo",
+                  "Rosa",
+                  "Celeste"
+            ]
+      },
+      "CARP CART 3 SOL X 25": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Verde",
+                  "Amarillo",
+                  "Rosa",
+                  "Celeste"
+            ]
+      },
+      "CARP CART CARATULA X 1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Verde",
+                  "Amarillo",
+                  "Rosa",
+                  "Celeste"
+            ]
+      },
+      "CARP CART CARATULA X 50": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Verde",
+                  "Amarillo",
+                  "Rosa",
+                  "Celeste"
+            ]
+      },
+      "CARP CART VELOX X 1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Verde",
+                  "Amarillo",
+                  "Rosa",
+                  "Celeste"
+            ]
+      },
+      "CARP CART VELOX X 25": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Verde",
+                  "Amarillo",
+                  "Rosa",
+                  "Celeste"
+            ]
+      },
+      "CARP SOL INT A4 COLOR": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Bordo",
+                  "Negro",
+                  "Azul",
+                  "Madera"
+            ]
+      },
+      "CARTUCHERA CILINDRO CHICO": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo",
+                  "Rosa",
+                  "Negro"
+            ]
+      },
+      "CARTUCHERA CILINDRO GRANDE": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Verde",
+                  "Rojo"
+            ]
+      },
+      "CARTULINA COLOR X 1 47X63": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Blanco",
+                  "Gris",
+                  "Violeta",
+                  "Fucsia",
+                  "Naranja",
+                  "Negro",
+                  "Amarillo",
+                  "Azul",
+                  "Rojo",
+                  "Celeste",
+                  "Verde Manzana",
+                  "Verde Oscuro",
+                  "Marrón"
+            ]
+      },
+      "CARTULINA FANTASIA": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Cuadrille Rosa",
+                  "Lunares Azul",
+                  "Lunares Verde",
+                  "Lunares Celeste"
+            ]
+      },
+      "CUADERNO AMERICA UNIV 297 80 HS": {
+            "etiqueta": "Tipo de hoja",
+            "opciones": [
+                  "Rayado",
+                  "Cuadriculado"
+            ]
+      },
+      "CUADERNO ESPIRALADO X 80 CHICO": {
+            "etiqueta": "Tipo de hoja",
+            "opciones": [
+                  "Rayado",
+                  "Cuadriculado"
+            ]
+      },
+      "CUADERNO EXITO E3 ABC 19X24 50 HS": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo",
+                  "Verde Oscuro",
+                  "Celeste",
+                  "Rosa",
+                  "Amarillo",
+                  "Naranja",
+                  "Lila",
+                  "Azul"
+            ]
+      },
+      "CUADERNO EXITO TD 100 HSFORRADO": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo"
+            ]
+      },
+      "CUADERNO EXITO TD 50 HS FORRADO RIVADAVIA": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo",
+                  "Verde Oscuro",
+                  "Amarillo",
+                  "Naranja",
+                  "Rosa",
+                  "Violeta",
+                  "Celeste",
+                  "Azul"
+            ]
+      },
+      "CUADERNO GLORIA TD 42 HS": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Rojo"
+            ]
+      },
+      "CUADERNO GLORIA TD 84HS": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Rojo"
+            ]
+      },
+      "CUADERNO LAPRIDA TD X100 FORRADO": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Rojo"
+            ]
+      },
+      "CUADERNO LEDESMA CLASSIC ESS DESIGN": {
+            "etiqueta": "Tipo de hoja",
+            "opciones": [
+                  "Rayado",
+                  "Cuadriculado"
+            ]
+      },
+      "CUADERNO LEDESMA NAT": {
+            "etiqueta": "Tipo de hoja",
+            "opciones": [
+                  "Rayado",
+                  "Cuadriculado"
+            ]
+      },
+      "CUADERNO LEDESMA PLAST EXECUTIVE": {
+            "etiqueta": "Tipo de hoja",
+            "opciones": [
+                  "Rayado",
+                  "Cuadriculado"
+            ]
+      },
+      "CUADERNO RIVADAVIA  FORRADO X194": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul"
+            ]
+      },
+      "CUADERNOS MIS APUNTES X 1": {
+            "etiqueta": "Tipo de hoja",
+            "opciones": [
+                  "Rayado",
+                  "Cuadriculado"
+            ]
+      },
+      "CUADERNOS MIS APUNTES X 3 OFERTA": {
+            "etiqueta": "Tipo de hoja",
+            "opciones": [
+                  "Rayado",
+                  "Cuadriculado"
+            ]
+      },
+      "DIARIO INTIMO": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Mariposa",
+                  "Gato",
+                  "Mini Flores"
+            ]
+      },
+      "ETIQUETA ESCOLAR DIBUJOS X3": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Princesas",
+                  "Barbie",
+                  "Unicornio",
+                  "Flores",
+                  "My Little Pony",
+                  "El Sapo Pepe",
+                  "Emojis",
+                  "Stich",
+                  "Paw Patrol",
+                  "Winnie Pooh",
+                  "Fortnite",
+                  "Avengers",
+                  "Spiderman",
+                  "River",
+                  "Boca",
+                  "Messi",
+                  "Simpsons",
+                  "Cars",
+                  "Kevingston",
+                  "Dinosaurios",
+                  "Dragon Ball"
+            ]
+      },
+      "ETIQUETA ESCOLAR PLANCHA": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo",
+                  "Azul",
+                  "Verde"
+            ]
+      },
+      "ETIQUETA ESCOLAR XCAJA": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo",
+                  "Azul",
+                  "Verde"
+            ]
+      },
+      "ETIQUETAS LISAS X CAJA": {
+            "etiqueta": "Modelo",
+            "opciones": [
+                  "3011",
+                  "3012",
+                  "3015",
+                  "3016",
+                  "3022",
+                  "3023",
+                  "3027",
+                  "3030",
+                  "3031",
+                  "3032",
+                  "3036",
+                  "3040",
+                  "3048"
+            ]
+      },
+      "ETIQUETAS LISAS X1": {
+            "etiqueta": "Modelo",
+            "opciones": [
+                  "3011",
+                  "3012",
+                  "3015",
+                  "3024",
+                  "3031",
+                  "3040",
+                  "3048"
+            ]
+      },
+      "GIBRE": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rosa",
+                  "Rojo",
+                  "Verde",
+                  "Azul",
+                  "Verde Claro",
+                  "Multicolor",
+                  "Blanco"
+            ]
+      },
+      "GOMA EVA GLITTER 45X60": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Negro",
+                  "Plateado",
+                  "Dorado",
+                  "Verde",
+                  "Blanco",
+                  "Turquesa",
+                  "Azul",
+                  "Rosa",
+                  "Rojo",
+                  "Fucsia"
+            ]
+      },
+      "GOMA EVA 45X60": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo",
+                  "Azul",
+                  "Blanco",
+                  "Gris",
+                  "Fucsia",
+                  "Amarillo",
+                  "Piel",
+                  "Celeste",
+                  "Rojo",
+                  "Verde Manzana",
+                  "Verde Oscuro",
+                  "Lila",
+                  "Marrón",
+                  "Violeta",
+                  "Negro"
+            ]
+      },
+      "HOJA PLASTIFICAR": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Opción 1",
+                  "Opción 2"
+            ]
+      },
+      "AGENDA KATANA 6 MEDIANA 2027": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Marrón",
+                  "Negra",
+                  "Gris"
+            ]
+      },
+      "AGENDA KATANA GRANDE 2027": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Negro",
+                  "Marrón",
+                  "Rojo",
+                  "Azul",
+                  "Gris",
+                  "Celeste"
+            ]
+      },
+      "LAPIZ FANTASIA CON GOMA": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Peppa",
+                  "Monster High",
+                  "River",
+                  "Cars",
+                  "Autos",
+                  "Spiderman"
+            ]
+      },
+      "LAPIZ X 1 TRADITION": {
+            "etiqueta": "Graduación",
+            "opciones": [
+                  "H",
+                  "2H",
+                  "HB",
+                  "B",
+                  "2B",
+                  "3B",
+                  "4B",
+                  "5B",
+                  "6B",
+                  "8B"
+            ]
+      },
+      "LIBRO PINTAR STICKERS": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "K POP DEMON HUNTERS",
+                  "HELLO KITTY",
+                  "KUROMI",
+                  "MESSI",
+                  "SPIDERMAN",
+                  "AVENGERS",
+                  "MANDALAS",
+                  "LA GRANJA",
+                  "TRANSPORTES",
+                  "TOY STORY",
+                  "STICH",
+                  "UNICORNIO",
+                  "CAPIBARA"
+            ]
+      },
+      "LOMO X 1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Rojo"
+            ]
+      },
+      "LOMOS PAQ X 20": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Rojo"
+            ]
+      },
+      "MAPA NRO 3 COMUN COLOR": {
+            "etiqueta": "Mapa",
+            "opciones": [
+                  "Argentina Político",
+                  "Planisferio Político",
+                  "América Político",
+                  "África Político",
+                  "América del Sur Político",
+                  "Europa Político",
+                  "Asia Político",
+                  "América del Norte Político",
+                  "América Central y Antillas Político",
+                  "Continente Artántico Político",
+                  "Oceanía Político",
+                  "CABA Político",
+                  "Islas Malvinas Político",
+                  "Provincia de Buenos Aires Político",
+                  "América Físico Político",
+                  "Planisferio Físico Político",
+                  "Argentina Físico Político",
+                  "América del Sur Físico Político",
+                  "América Central Físico Político",
+                  "América del Norte Físico Político",
+                  "África Físico Político",
+                  "Asia Físico Político",
+                  "Europa Físico Político"
+            ]
+      },
+      "MAPA NRO 5 COMUN COLOR": {
+            "etiqueta": "Mapa",
+            "opciones": [
+                  "América Físico Político",
+                  "Europa Físico Político",
+                  "Argentina Físico Político",
+                  "Planisferio Físico Político",
+                  "Asia Físico Político",
+                  "África Físico Político",
+                  "América del Sur Físico Político",
+                  "América del Norte Físico Político",
+                  "América Político",
+                  "Planisferio Político",
+                  "Argentina Político",
+                  "América del Sur Político",
+                  "Asia Político",
+                  "Europa Político",
+                  "África Político",
+                  "Argentina Bicontinental Político",
+                  "América Central Político",
+                  "Oceanía Político",
+                  "América del Norte Político"
+            ]
+      },
+      "MAPA NRO 6 COLOR": {
+            "etiqueta": "Mapa",
+            "opciones": [
+                  "Europa Físico Político",
+                  "Planisferio Político",
+                  "Planisferio Físico Político",
+                  "Argentina Político",
+                  "Argentina Físico Político",
+                  "América Político",
+                  "América Físico Político",
+                  "Asia Físico Político",
+                  "África Físico Político",
+                  "América del Sur Físico Político",
+                  "América del Norte Físico Político",
+                  "Oceanía Físico Político",
+                  "Provincia de Buenos Aires Físico Político",
+                  "América del Norte Político",
+                  "América del Sur Político"
+            ]
+      },
+      "MARCADOR EDDING 1200": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo"
+            ]
+      },
+      "MARCADOR PIZARRA EDDING 160": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Negro",
+                  "Azul",
+                  "Rojo",
+                  "Verde"
+            ]
+      },
+      "MARCADOR EDDING 400 FINO INDELEBLE": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "MARCADOR MICROFIBRA X 1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Negro",
+                  "Azul",
+                  "Rojo",
+                  "Verde"
+            ]
+      },
+      "MARCADOR TRABI 410 411 INDELEBLE": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Negro",
+                  "Azul",
+                  "Rojo"
+            ]
+      },
+      "MARCADOR TRABI 420 PELIKAN 420 AL AGUA": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Negro",
+                  "Azul",
+                  "Rojo"
+            ]
+      },
+      "MARCADOR TRABI MARKALL": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Blanco",
+                  "Plata",
+                  "Oro"
+            ]
+      },
+      "ORGANIZADOR ESCRITORIO METAL": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Negro"
+            ]
+      },
+      "PAPEL ARAÑA X1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro",
+                  "Amarillo",
+                  "Naranja",
+                  "Celeste",
+                  "Violeta",
+                  "Verde Oscuro",
+                  "Verde Manzana"
+            ]
+      },
+      "PAPEL BARRILETE X1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro",
+                  "Amarillo",
+                  "Marrón",
+                  "Naranja",
+                  "Celeste",
+                  "Rojo",
+                  "Verde Oscuro",
+                  "Verde Manzana",
+                  "Fucsia",
+                  "Violeta",
+                  "Lila",
+                  "Rosa"
+            ]
+      },
+      "PAPEL CELOFAN COLOR GDE 70X90": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Rojo",
+                  "Verde",
+                  "Amarillo"
+            ]
+      },
+      "PAPEL LUNARES": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Amarillo",
+                  "Celeste",
+                  "Verde",
+                  "Azul",
+                  "Rojo"
+            ]
+      },
+      "PAPEL PLASTIFICADO": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Frozen",
+                  "Capibara",
+                  "Peppa",
+                  "Princesita Sofia",
+                  "Angry Birds",
+                  "Mario Bros",
+                  "Ben 10",
+                  "River",
+                  "Boca"
+            ]
+      },
+      "PAPEL CREPE": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Verde Claro",
+                  "Rojo",
+                  "Rosa",
+                  "Fucsia",
+                  "Amarillo",
+                  "Lila",
+                  "Celeste",
+                  "Negro",
+                  "Marrón",
+                  "Blanco",
+                  "Azul",
+                  "Naranja"
+            ]
+      },
+      "PIN ESCARAPELA METAL": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Bandera",
+                  "Escarapela con moño",
+                  "Malvinas",
+                  "Paloma",
+                  "Escudo"
+            ]
+      },
+      "PLASTILINA MODEL X1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Rojo",
+                  "Amarillo",
+                  "Naranja",
+                  "Verde",
+                  "Azul",
+                  "Marrón",
+                  "Celeste",
+                  "Negro",
+                  "Blanco"
+            ]
+      },
+      "PORTAPAPELES METAL": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rosa",
+                  "Negro"
+            ]
+      },
+      "POSALAPIZ METAL": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Negro",
+                  "Lila"
+            ]
+      },
+      "RESALTADOR TRABI": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Amarillo",
+                  "Violeta",
+                  "Celeste",
+                  "Verde",
+                  "Rosa",
+                  "Naranja"
+            ]
+      },
+      "REVESTIMIENTO AUTOADHESIVO 45 CM LISO XM": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Blanco",
+                  "Verde",
+                  "Azul",
+                  "Celeste",
+                  "Naranja",
+                  "Rojo",
+                  "Rosa",
+                  "Negro",
+                  "Gris",
+                  "Marrón",
+                  "Amarillo",
+                  "Transparente"
+            ]
+      },
+      "REVESTIMIENTO AUTOADHESIVO 45 CM MADERA XM": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Claro",
+                  "Oscuro"
+            ]
+      },
+      "ROLLER FILGO 07": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "ROLLER SIGNO": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Blanco",
+                  "Oro",
+                  "Plata",
+                  "Negro",
+                  "Azul",
+                  "Rojo",
+                  "Verde"
+            ]
+      },
+      "ROLLER UNI BALL EYE X1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Azul",
+                  "Negro"
+            ]
+      },
+      "SEPARADOR N3 DIBUJOS NENA": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Panda",
+                  "Llama",
+                  "Tiktok",
+                  "Mandala",
+                  "Flores",
+                  "Monster High",
+                  "Winnie Poo",
+                  "Unicornio Gato",
+                  "Simone Perro",
+                  "Barbie",
+                  "Frozen",
+                  "Stich",
+                  "Kuromi",
+                  "Unicornio",
+                  "Princesas",
+                  "Princesita Sofia",
+                  "Hello Kitty",
+                  "LOL"
+            ]
+      },
+      "SEPARADOR N3 DIBUJOS NENE": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Boca",
+                  "Capibara",
+                  "Avengers",
+                  "Spiderman",
+                  "River",
+                  "Racing",
+                  "Independiente",
+                  "Among Us",
+                  "Dibu",
+                  "Fortnite",
+                  "Dragon Ball",
+                  "Naruto",
+                  "Cars",
+                  "Hot Wheels"
+            ]
+      },
+      "SOBRE COLOR METALIZADO 12X19 X10": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Negro",
+                  "Rojo",
+                  "Azul"
+            ]
+      },
+      "SOBRE COLOR METALIZADO 14X20 X 10": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo",
+                  "Azul"
+            ]
+      },
+      "SOBRE COLOR COMUN X 10 14X20": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Amarillo",
+                  "Verde",
+                  "Celeste"
+            ]
+      },
+      "SOBRE COLOR COMUN X10 12X19": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Amarillo",
+                  "Celeste"
+            ]
+      },
+      "SOBRE COLOR COMUN X10 7X10 8X12": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Amarillo",
+                  "Verde",
+                  "Celeste"
+            ]
+      },
+      "STICKERS": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Hello Kitty",
+                  "Snoopy",
+                  "Capibara",
+                  "Intensamente",
+                  "Minions",
+                  "LOL",
+                  "Pokemón",
+                  "Tinker Bell",
+                  "Princesas",
+                  "Payasos",
+                  "Peppa",
+                  "My Little Pony",
+                  "Barbie",
+                  "Angeles",
+                  "Los Simpsons",
+                  "Soy Luna",
+                  "Messi",
+                  "River",
+                  "Boca",
+                  "Tun Tun Sahur",
+                  "Fortnite",
+                  "Toy Story",
+                  "Iron Man",
+                  "Liga de la Justicia",
+                  "Dragon Ball",
+                  "Naruto",
+                  "Hot Wheels",
+                  "Bandera Argentina",
+                  "Banderas",
+                  "Buenos Aires",
+                  "Letras",
+                  "Números"
+            ]
+      },
+      "TEMPERA MAPED FLUO 250 CC": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Amarillo"
+            ]
+      },
+      "TEMPERA POMO X 1": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Rojo",
+                  "Azul",
+                  "Amarillo",
+                  "Blanco",
+                  "Negro"
+            ]
+      },
+      "TEMPERA POTE 250 GS": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Naranja",
+                  "Marrón",
+                  "Violeta",
+                  "Azul",
+                  "Celeste",
+                  "Verde Oscuro",
+                  "Magenta",
+                  "Rojo",
+                  "Negro",
+                  "Blanco",
+                  "Amarillo"
+            ]
+      },
+      "TINTA CHINA DIBUJO NEGRO COLOR": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Negro",
+                  "Azul",
+                  "Amarillo",
+                  "Violeta",
+                  "Verde"
+            ]
+      },
+      "TINTA CHINA DIBUJO ORO PLATA": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Oro",
+                  "Plata"
+            ]
+      },
+      "TINTA SELLOS PAGODA CHICA": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Negro",
+                  "Violeta"
+            ]
+      },
+      "TINTA SELLOS PELIKAN 4K 28 CC": {
+            "etiqueta": "Color / Modelo",
+            "opciones": [
+                  "Negro",
+                  "Azul",
+                  "Rojo"
+            ]
+      }
+};
+
+    // =========================================================================
+    // DICCIONARIO DE IMÁGENES POR PRODUCTO
+    // =========================================================================
+    // Podés cargar una URL de internet o la ruta local de tu foto (ej. "img/bic-azul.jpg")
+    // usando exactamente el nombre del producto como clave:
+    const imagenesPorProducto = {
+      // "AUTOR A4 80 GS": "img/resma-autor-a4.jpg",
+      // "ABROCHADORA MAPED VIVO 10": "img/abrochadora-maped.jpg",
+    };
+
+    // Convierte el nombre de un producto a un nombre de archivo sugerido (slug)
+    // Ej: "AUTOR A4 80 GS" -> "autor-a4-80-gs.jpg"
+    function slugifyProducto(nombre) {
+      return nombre
+        .toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+    }
+
+    const productos = rawProductos.map((item, id) => {
+      const nombre = item[0];
+      const slug = slugifyProducto(nombre);
+      return {
+        id,
+        nombre,
+        slug,
+        imagen: imagenesPorProducto[nombre] || `img/${slug}.jpg`,
+        rubro: item[1],
+        nota: item[2] || "",
+        variante: variantesPorProducto[nombre] || null
+      };
+    });
+
+    let cart = [];
+    let visibleLimit = 60;
+
+    // Cargar rubros dinámicamente
+    const rubroSelect = document.getElementById("rubroFilter");
+    rubroSelect.innerHTML = `<option value="TODOS">Todos los rubros (${productos.length} artículos)</option>`;
+    const rubrosUnicos = [...new Set(productos.map(p => p.rubro))].sort((a, b) => a.localeCompare(b));
+    rubrosUnicos.forEach(rubro => {
+      const opt = document.createElement("option");
+      opt.value = rubro;
+      opt.textContent = rubro;
+      rubroSelect.appendChild(opt);
+    });
+
+    // Cerrar menús desplegables al hacer clic fuera
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".variant-dropdown")) {
+        document.querySelectorAll(".variant-menu.open").forEach(m => m.classList.remove("open"));
+      }
+    });
+
+    function toggleVariantMenu(productId) {
+      const menu = document.getElementById(`vmenu-${productId}`);
+      const isOpen = menu.classList.contains("open");
+      document.querySelectorAll(".variant-menu.open").forEach(m => m.classList.remove("open"));
+      if (!isOpen) menu.classList.add("open");
+    }
+
+    function updateVariantLabel(productId) {
+      const producto = productos[productId];
+      const checkboxes = document.querySelectorAll(`#vmenu-${productId} input[type="checkbox"]:checked`);
+      const seleccionados = Array.from(checkboxes).map(cb => cb.value);
+      const labelSpan = document.getElementById(`vlabel-${productId}`);
+
+      if (seleccionados.length === 0) {
+        labelSpan.textContent = `Elegir ${producto.variante.etiqueta.toLowerCase()}...`;
+      } else {
+        labelSpan.textContent = `${producto.variante.etiqueta}: ${seleccionados.join(", ")}`;
+      }
+    }
+
+
+    function resetAndRender() {
+      visibleLimit = 60;
+      renderProducts();
+    }
+
+
+    function loadMore() {
+      visibleLimit += 60;
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const rubro = document.getElementById("rubroFilter").value;
+      const grid = document.getElementById("productsGrid");
+      const info = document.getElementById("resultsInfo");
+      const loadMoreWrap = document.getElementById("loadMoreWrap");
+
+      const filtrados = productos.filter(p => {
+        const matchTexto = p.nombre.toLowerCase().includes(query);
+        const matchRubro = rubro === "TODOS" || p.rubro === rubro;
+        return matchTexto && matchRubro;
+      });
+
+      const visibles = filtrados.slice(0, visibleLimit);
+      info.textContent = `Mostrando ${visibles.length} de ${filtrados.length} artículos encontrados.`;
+      loadMoreWrap.style.display = filtrados.length > visibleLimit ? "block" : "none";
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1;">No se encontraron artículos con ese criterio.</p>`;
+        return;
+      }
+
+      grid.innerHTML = visibles.map(p => {
+        let dropdownHTML = "";
+        if (p.variante) {
+          const opcionesHTML = p.variante.opciones.map(op => `
+            <label class="variant-option">
+              <input type="checkbox" value="${op.replace(/"/g, '&quot;')}" onchange="updateVariantLabel(${p.id})">
+              <span>${op}</span>
+            </label>
+          `).join("");
+
+          dropdownHTML = `
+            <div class="variant-dropdown">
+              <button type="button" class="variant-btn" onclick="toggleVariantMenu(${p.id})">
+                <span id="vlabel-${p.id}">Elegir ${p.variante.etiqueta.toLowerCase()}...</span>
+                <small>&#9662;</small>
+              </button>
+              <div class="variant-menu" id="vmenu-${p.id}">
+                ${opcionesHTML}
+              </div>
+            </div>
+          `;
+        }
+
+        const imgHTML = `
+          <div class="product-img-wrap">
+            <img src="${p.imagen}" alt="${p.nombre.replace(/"/g, '&quot;')}" loading="lazy"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="product-img-placeholder" style="display:none;">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Imagen del producto</span>
+            </div>
+          </div>
+        `;
+
+        return `
+          <div class="product-card">
+            <div>
+              ${imgHTML}
+              <div class="product-rubro">${p.rubro}</div>
+              <div class="product-name">${p.nombre}</div>
+              ${p.nota ? `<span class="product-note">${p.nota}</span>` : ""}
+              ${dropdownHTML}
+            </div>
+            <div class="product-actions">
+              <input type="number" min="1" value="1" id="qty-${p.id}" class="qty-input" aria-label="Cantidad">
+              <button class="btn-add" onclick="addToCart(${p.id})">+ Agregar</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(productId) {
+      const producto = productos[productId];
+      if (!producto) return;
+      const qtyInput = document.getElementById(`qty-${productId}`);
+      const qty = qtyInput ? (parseInt(qtyInput.value) || 1) : 1;
+
+      let detalleVariante = "";
+      if (producto.variante) {
+        const checkboxes = document.querySelectorAll(`#vmenu-${productId} input[type="checkbox"]:checked`);
+        const seleccionados = Array.from(checkboxes).map(cb => cb.value);
+
+        if (seleccionados.length === 0) {
+          alert(`Por favor, seleccioná al menos una opción (${producto.variante.etiqueta.toLowerCase()}) para "${producto.nombre}".`);
+          toggleVariantMenu(productId);
+          return;
+        }
+        detalleVariante = `${producto.variante.etiqueta}: ${seleccionados.join(", ")}`;
+
+        // Limpiar selección y cerrar menú tras agregar
+        checkboxes.forEach(cb => cb.checked = false);
+        updateVariantLabel(productId);
+        document.getElementById(`vmenu-${productId}`).classList.remove("open");
+      }
+
+      const nombreFinal = detalleVariante ? `${producto.nombre} (${detalleVariante})` : producto.nombre;
+
+      const existing = cart.find(item => item.nombre === nombreFinal);
+      if (existing) {
+        existing.cantidad += qty;
+      } else {
+        cart.push({ id: productId, nombre: nombreFinal, cantidad: qty });
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.cantidad, 0);
+      document.getElementById("cart-count").textContent = totalItems;
+
+      const cartContainer = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        cartContainer.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">Todavía no agregaste productos a tu lista.</p>`;
+        return;
+      }
+
+      cartContainer.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <span class="cart-item-qty">${item.cantidad}x</span> ${item.nombre}
+          </div>
+          <button class="remove-item" onclick="removeFromCart(${idx})">Quitar</button>
+        </div>
+      `).join("");
+    }
+
+    function toggleDrawer() {
+      document.getElementById("drawerBackdrop").classList.toggle("open");
+    }
+
+    function sendWhatsApp() {
+      if (cart.length === 0) {
+        alert("Agregá al menos un producto para solicitar presupuesto.");
+        return;
+      }
+
+      const nombre = document.getElementById("clientName").value.trim() || "No especificado";
+      const contacto = document.getElementById("clientContact").value.trim() || "No especificado";
+      const entrega = document.getElementById("deliveryMode").value;
+      const factura = document.getElementById("invoiceType").value;
+
+      let mensaje = `Hola *Librería del Congreso*, quisiera solicitar un presupuesto por los siguientes artículos:\n\n`;
+      cart.forEach(item => {
+        mensaje += `• ${item.cantidad} x ${item.nombre}\n`;
+      });
+      mensaje += `\n*Datos de contacto:*\n`;
+      mensaje += `• Nombre: ${nombre}\n`;
+      mensaje += `• Contacto: ${contacto}\n`;
+      mensaje += `• Modalidad: ${entrega}\n`;
+      mensaje += `• Facturación: ${factura}`;
+
+      const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    }
+
+    function enviarConsultaGeneral(e) {
+      e.preventDefault();
+      const mensaje = "Hola Librería del Congreso, quisiera hacer una consulta por un presupuesto.";
+      window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`, "_blank");
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
